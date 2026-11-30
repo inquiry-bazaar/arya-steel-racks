@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
 import SiteChrome from "@/components/SiteChrome";
+import MobileBottomBar from "@/components/MobileBottomBar";
 
 export const metadata = {
   title: "Arya Display Rack | Supermarket Display Racks & Shopping Trolley Manufacturer, New Delhi",
@@ -19,6 +20,7 @@ export default function RootLayout({ children }) {
             <>
               <Navbar />
               <FloatingContact />
+              <MobileBottomBar />
             </>
           }
           footer={<Footer />}
