@@ -24,16 +24,9 @@ const field =
 
 const fieldError = "!border-red-500 focus:!ring-red-100";
 
+/* ---------- Validation helpers ---------- */
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
-
-const normalizePhone = (raw) => {
-  let digits = raw.replace(/\D/g, "");
-  if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
-  else if (digits.length === 11 && digits.startsWith("0"))
-    digits = digits.slice(1);
-  return digits;
-};
 
 const validateField = (name, value) => {
   const v = (value || "").trim();
@@ -49,8 +42,9 @@ const validateField = (name, value) => {
       return "";
     case "phone":
       if (!v) return "Please enter your phone number.";
-      if (!/^[6-9]\d{9}$/.test(normalizePhone(v)))
-        return "Enter a valid 10-digit mobile number.";
+      if (!/^\d+$/.test(v)) return "Use digits only.";
+      if (v.length !== 10) return "Phone number must be exactly 10 digits.";
+      if (!/^[6-9]/.test(v)) return "Mobile number must start with 6, 7, 8 or 9.";
       return "";
     case "product":
       return v ? "" : "Please select a product.";
@@ -132,9 +126,9 @@ export default function QuoteModal({ open, onClose, product }) {
   function handleChange(e) {
     const { name } = e.target;
 
-    // Phone: allow only digits, +, spaces and dashes
+    // Phone: digits only, max 10
     if (name === "phone") {
-      e.target.value = e.target.value.replace(/[^\d+\s-]/g, "");
+      e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10);
     }
 
     // Once a field shows an error, re-check it while typing
@@ -177,7 +171,7 @@ export default function QuoteModal({ open, onClose, product }) {
     const { company, product: selectedProduct, quantity, message } = form;
     const name = form.name.trim();
     const email = form.email.trim().toLowerCase();
-    const phone = normalizePhone(form.phone); // 10 digits
+    const phone = form.phone; // exactly 10 digits
 
     try {
       const websiteUrl = window.location.hostname + window.location.pathname;
@@ -400,11 +394,11 @@ Contact: ${phone}`;
                           <input
                             name="phone"
                             type="tel"
-                            inputMode="tel"
+                            inputMode="numeric"
                             autoComplete="tel"
-                            maxLength={16}
+                            maxLength={10}
                             required
-                            placeholder="Phone *"
+                            placeholder="Phone (10 digits) *"
                             aria-invalid={!!errors.phone}
                             aria-describedby={
                               errors.phone ? "phone-error" : undefined

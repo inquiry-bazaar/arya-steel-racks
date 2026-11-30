@@ -62,15 +62,6 @@ const HOVER = "[@media(hover:hover)]";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
 
-// Accepts 9876543210, +91 98765 43210, 098765-43210 -> returns 10 digits
-const normalizePhone = (raw) => {
-  let digits = raw.replace(/\D/g, "");
-  if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
-  else if (digits.length === 11 && digits.startsWith("0"))
-    digits = digits.slice(1);
-  return digits;
-};
-
 const validateField = (name, value) => {
   const v = value.trim();
   switch (name) {
@@ -85,8 +76,9 @@ const validateField = (name, value) => {
       return "";
     case "phone":
       if (!v) return "Please enter your phone number.";
-      if (!/^[6-9]\d{9}$/.test(normalizePhone(v)))
-        return "Enter a valid 10-digit mobile number.";
+      if (!/^\d+$/.test(v)) return "Use digits only.";
+      if (v.length !== 10) return "Phone number must be exactly 10 digits.";
+      if (!/^[6-9]/.test(v)) return "Mobile number must start with 6, 7, 8 or 9.";
       return "";
     case "requirement":
       return v ? "" : "Please select your requirement.";
@@ -106,8 +98,8 @@ export default function ContactSection() {
   const handleChange = (e) => {
     let { name, value } = e.target;
 
-    // Phone: allow only digits, +, spaces and dashes
-    if (name === "phone") value = value.replace(/[^\d+\s-]/g, "");
+    // Phone: digits only, max 10
+    if (name === "phone") value = value.replace(/\D/g, "").slice(0, 10);
 
     setFormData((prev) => ({ ...prev, [name]: value }));
 
@@ -145,7 +137,7 @@ export default function ContactSection() {
     const { company, message, requirement } = formData;
     const name = formData.name.trim();
     const email = formData.email.trim().toLowerCase();
-    const phone = normalizePhone(formData.phone); // 10 digits
+    const phone = formData.phone; // exactly 10 digits
 
     try {
       const websiteUrl = window.location.hostname + window.location.pathname;
@@ -473,10 +465,10 @@ Contact: ${phone}`;
                         label="Phone Number"
                         name="phone"
                         type="tel"
-                        inputMode="tel"
+                        inputMode="numeric"
                         autoComplete="tel"
-                        placeholder="+91 XXXXX XXXXX"
-                        maxLength={16}
+                        placeholder="10-digit mobile number"
+                        maxLength={10}
                         icon={Phone}
                         required
                         value={formData.phone}
