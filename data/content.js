@@ -168,6 +168,6 @@ export const faqs = [
   {
     question: "How do I get a quote?",
     answer:
-      "Click Get a Quote, call +91 7942647738 or message us on WhatsApp with your requirement and store size, and we will send you the price.",
+      "Click Get a Quote, call +91 8587901795 or message us on WhatsApp with your requirement and store size, and we will send you the price.",
   },
 ];
