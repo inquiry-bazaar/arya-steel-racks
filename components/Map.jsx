@@ -4,10 +4,9 @@ export default function Map({
   zoom = 15,
   height = 450,
 }) {
-  const query = encodeURIComponent(address)
   const src = `https://www.google.com/maps/embed?pb=!1m13!1m8!1m3!1d112073.81938414769!2d76.995915!3d28.620564!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjjCsDM3JzE2LjIiTiA3NsKwNTknNDQuOCJF!5e0!3m2!1sen!2sus!4v1795436313387!5m2!1sen!2sus`
-  const viewUrl = `https://www.google.com/maps/search/?api=1&query=${query}`
-  const directions = `https://www.google.com/maps/dir/?api=1&destination=${query}`
+  const viewUrl = `https://www.google.com/maps/search/?api=1&query=28.620564%2C76.995915`
+  const directions = `https://www.google.com/maps/search/?api=1&query=28.620564%2C76.995915`
 
   return (
     <section className="mx-auto w-[90%] py-12">

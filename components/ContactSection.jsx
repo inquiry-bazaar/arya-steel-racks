@@ -56,7 +56,6 @@ const initialFormData = {
   message: "",
 };
 
-// Hover effects only on devices that actually hover (no "stuck" hover after a tap)
 const HOVER = "[@media(hover:hover)]";
 
 export default function ContactSection() {
