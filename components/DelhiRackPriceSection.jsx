@@ -12,20 +12,16 @@ import {
 import Link from "next/link";
 import { catalogue, categoryList } from "@/data/products";
 
-// Names, images and links come from data/products, so they stay in step with the site.
 const rackPrices = [
-  { title: "Single Sided Wall Retail Display Rack", size: "6 ft x 3 ft", price: "₹7,500" },
-  { title: "Grocery Wall Retail Display Rack", size: "7 ft x 4 ft", price: "₹9,800" },
+  { title: "Grocery Wall Retail Display Rack", size: "7 ft x 4 ft", price: "₹8,800" },
   { title: "Double Sided Gondola Retail Display Rack", size: "5 ft x 3 ft", price: "₹11,500" },
-  { title: "Vegetable Retail Display Rack", size: "3-tier, 4 ft", price: "₹8,900" },
-  { title: "Heavy Duty Retail Display Rack", size: "7 ft x 4 ft", price: "₹13,800" },
-  { title: "Checkout Counter with Retail Display Rack", size: "4 ft", price: "₹18,500" },
+  { title: "Vegetable Retail Display Rack", size: "3-tier, 4 ft", price: "₹8,100" },
+  { title: "Checkout Counter with Retail Display Rack", size: "4 ft", price: "₹23,500" },
 ].map((row) => {
   const product = catalogue.find((p) => p.title === row.title);
   return { ...row, name: row.title, image: product?.image, slug: product?.slug };
 });
 
-// Starting prices by category. Categories without one show "Get Quote".
 const startingPrices = {
   "Supermarket Retail Display Racks": "₹7,500+",
   "Fruit & Vegetable Retail Display Racks": "₹8,900+",
