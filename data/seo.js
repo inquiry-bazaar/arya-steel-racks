@@ -4,9 +4,9 @@ const SITE = "Arya Display Rack"
 
 export const pageSeo = {
   blogs: {
-    title: `Blogs | ${SITE}`,
+    title: `Display Steel Rack Guides & Retail Tips | Arya Insulation`,
     description:
-      "Guides, tips and industry insights on supermarket display racks, shopping trolleys and retail store fit-outs from Arya Display Rack, New Delhi.",
+      "Guides on choosing display steel racks, shelf load, powder-coated finishes and retail store layouts, written by the Arya Insulation manufacturing team.",
   },
 }
 

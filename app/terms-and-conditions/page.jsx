@@ -1,13 +1,12 @@
 import BgHeader from "@/components/BgHeader";
 import Link from "next/link";
 
-const COMPANY = "ARYA INDUSTRY";
 const EMAIL = "aryaindustry36@gmail.com";
 const CITY = "New Delhi";
 
 export const metadata = {
-  title: `Terms & Conditions | ${COMPANY}`,
-  description: `Terms for using the ${COMPANY} website and services.`,
+  title: `Terms & Conditions | Arya Insulation Pvt. Ltd`,
+  description: `Terms and conditions for using the Arya Insulation Pvt. Ltd. website, requesting quotes and ordering display steel racks from our Delhi unit`,
 };
 
 const sections = [
