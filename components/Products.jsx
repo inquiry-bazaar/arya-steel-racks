@@ -84,7 +84,7 @@ export default function Products() {
             type="button"
             aria-label="Previous"
             onClick={() => swiperRef.current?.slidePrev()}
-            className="absolute left-3 top-[66%] z-30 flex h-11 w-11 items-center justify-center rounded-full bg-white text-navy shadow-[0_6px_18px_rgba(20,40,90,0.18)] transition hover:scale-105"
+            className="absolute left-3 top-[48%] z-30 flex h-11 w-11 items-center justify-center rounded-full bg-white text-navy shadow-[0_6px_18px_rgba(20,40,90,0.18)] transition hover:scale-105"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -92,7 +92,7 @@ export default function Products() {
             type="button"
             aria-label="Next"
             onClick={() => swiperRef.current?.slideNext()}
-            className="absolute right-3 top-[66%] z-30 flex h-11 w-11 items-center justify-center rounded-full bg-white text-navy shadow-[0_6px_18px_rgba(20,40,90,0.18)] transition hover:scale-105"
+            className="absolute right-3 top-[48%] z-30 flex h-11 w-11 items-center justify-center rounded-full bg-white text-navy shadow-[0_6px_18px_rgba(20,40,90,0.18)] transition hover:scale-105"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
