@@ -92,7 +92,6 @@ export default function DelhiRackPriceSection() {
             <br />
             <span className="relative inline-block italic text-[#ff9f19]">
               in Delhi
-              <span className="absolute -bottom-2 left-0 h-[4px] w-full -rotate-2 rounded-full bg-[#ff9f19]" />
             </span>
           </h1>
 
