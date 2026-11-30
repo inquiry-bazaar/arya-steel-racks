@@ -2,15 +2,17 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-// navbar (56px on mobile) + this bar (~64px) + a little breathing room
 const MOBILE_SCROLL_OFFSET = 128;
 const SHEET_ANIMATION_MS = 220;
 
-export default function CategorySlider({ grouped }) {
-  /* ---------- shared state ---------- */
+/**
+ * Products page:  <CategorySlider grouped={grouped} />
+ * Category page:  <CategorySlider grouped={items} type="products" />
+ */
+export default function CategorySlider({ grouped, type = "categories" }) {
+  const isProducts = type === "products";
   const [active, setActive] = useState(null);
 
-  /* ---------- desktop slider state ---------- */
   const sliderRef = useRef(null);
   const chipRefs = useRef({});
   const [edges, setEdges] = useState({ start: true, end: false });
@@ -72,6 +74,8 @@ export default function CategorySlider({ grouped }) {
      Active section tracking (used by both layouts)
      ===================================================== */
   useEffect(() => {
+    // product cards sit side by side, so only the clicked one is highlighted
+    if (isProducts) return;
     const targets = grouped
       .map((c) => document.getElementById(c.slug))
       .filter(Boolean);
@@ -89,7 +93,7 @@ export default function CategorySlider({ grouped }) {
 
     targets.forEach((t) => observer.observe(t));
     return () => observer.disconnect();
-  }, [grouped]);
+  }, [grouped, isProducts]);
 
   /* =====================================================
      Mobile sheet logic (below md)
@@ -207,7 +211,6 @@ export default function CategorySlider({ grouped }) {
     <>
       <div className="sticky top-[56px] z-30 bg-white/90 shadow-[0_8px_24px_-12px_rgba(15,29,74,0.18)] backdrop-blur-md supports-[backdrop-filter]:bg-white/75 md:top-[64px]">
         <div className="section-pad">
-          {/* ================= MOBILE: filter button ================= */}
           <div className="py-2.5 md:hidden">
             <button
               ref={triggerRef}
@@ -226,10 +229,10 @@ export default function CategorySlider({ grouped }) {
 
               <span className="min-w-0 flex-1">
                 <span className="block text-[11px] font-medium leading-none text-navy/50">
-                  Browse categories
+                  Browse {type}
                 </span>
                 <span className="mt-1 block truncate text-[14px] font-semibold leading-none text-navy">
-                  {activeCategory ? activeCategory.name : "All categories"}
+                  {activeCategory ? activeCategory.name : `All ${type}`}
                 </span>
               </span>
 
@@ -259,7 +262,7 @@ export default function CategorySlider({ grouped }) {
               type="button"
               onClick={() => scroll(-1)}
               disabled={edges.start}
-              aria-label="Previous categories"
+              aria-label={`Previous ${type}`}
               className={arrowClass}
             >
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor"
@@ -271,7 +274,7 @@ export default function CategorySlider({ grouped }) {
             <ul
               ref={sliderRef}
               onScroll={updateEdges}
-              aria-label="Product categories"
+              aria-label={`Browse ${type}`}
               style={{ WebkitMaskImage: mask, maskImage: mask }}
               className="flex min-w-0 flex-1 gap-2 overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth px-3 py-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden motion-reduce:scroll-auto"
             >
@@ -287,9 +290,12 @@ export default function CategorySlider({ grouped }) {
                   >
                     <a
                       href={`#${c.slug}`}
+                      onClick={() => setActive(c.slug)}
                       aria-current={isActive ? "true" : undefined}
                       className={
-                        "group inline-flex items-center gap-2.5 rounded-xl border py-2 pl-4 pr-2 text-[13.5px] font-semibold transition-all duration-200 " +
+                        "group inline-flex min-h-[42px] items-center gap-2.5 rounded-xl border py-2 pl-4 " +
+                        (c.items ? "pr-2 " : "pr-4 ") +
+                        "text-[13.5px] font-semibold transition-all duration-200 " +
                         "hover:-translate-y-0.5 hover:border-brand/30 hover:bg-white hover:text-brand hover:shadow-[0_8px_20px_-8px_rgba(249,115,22,0.45)] " +
                         "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand " +
                         (isActive
@@ -298,6 +304,7 @@ export default function CategorySlider({ grouped }) {
                       }
                     >
                       <span className="whitespace-nowrap">{c.name}</span>
+                      {c.items && (
                       <span
                         className={
                           "grid h-6 min-w-6 place-items-center rounded-lg px-1.5 text-[11px] font-extrabold shadow-sm ring-1 transition-colors " +
@@ -309,6 +316,7 @@ export default function CategorySlider({ grouped }) {
                       >
                         {c.items.length}
                       </span>
+                      )}
                     </a>
                   </li>
                 );
@@ -319,7 +327,7 @@ export default function CategorySlider({ grouped }) {
               type="button"
               onClick={() => scroll(1)}
               disabled={edges.end}
-              aria-label="Next categories"
+              aria-label={`Next ${type}`}
               className={arrowClass}
             >
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor"
@@ -351,7 +359,7 @@ export default function CategorySlider({ grouped }) {
             ref={panelRef}
             role="dialog"
             aria-modal="true"
-            aria-label="Browse categories"
+            aria-label={`Browse ${type}`}
             className={
               "absolute inset-x-0 bottom-0 flex max-h-[82dvh] flex-col rounded-t-3xl bg-white shadow-[0_-20px_48px_-16px_rgba(15,29,74,0.35)] transition-transform duration-[220ms] ease-out motion-reduce:transition-none " +
               (shown ? "translate-y-0" : "translate-y-full")
@@ -366,17 +374,17 @@ export default function CategorySlider({ grouped }) {
             <div className="flex items-center justify-between gap-3 px-5 pb-3 pt-3">
               <div>
                 <h2 className="text-[17px] font-bold leading-tight text-navy">
-                  Browse categories
+                  Browse {type}
                 </h2>
                 <p className="mt-0.5 text-[12.5px] text-navy/55">
-                  {grouped.length} categories
+                  {grouped.length} {type}
                 </p>
               </div>
               <button
                 ref={closeBtnRef}
                 type="button"
                 onClick={() => closeSheet()}
-                aria-label="Close categories"
+                aria-label="Close"
                 className="grid h-10 w-10 place-items-center rounded-xl border border-[#e3e9f6] bg-white text-navy transition active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor"
@@ -390,7 +398,7 @@ export default function CategorySlider({ grouped }) {
             {showSearch && (
               <div className="px-5 pb-3">
                 <label className="relative block">
-                  <span className="sr-only">Search categories</span>
+                  <span className="sr-only">Search {type}</span>
                   <svg viewBox="0 0 20 20" fill="none" stroke="currentColor"
                     strokeWidth="1.8" strokeLinecap="round"
                     className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-navy/40">
@@ -401,7 +409,7 @@ export default function CategorySlider({ grouped }) {
                     type="search"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Search categories"
+                    placeholder={`Search ${type}`}
                     // 16px font stops iOS Safari zooming the page on focus
                     className="h-11 w-full rounded-xl border border-[#e3e9f6] bg-[#f1f5fc] pl-10 pr-3 text-[16px] text-navy placeholder:text-navy/40 focus:border-brand/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20"
                   />
@@ -413,7 +421,7 @@ export default function CategorySlider({ grouped }) {
             <ul className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-t border-[#eef2fa] px-3 py-2 pb-[max(1rem,env(safe-area-inset-bottom))]">
               {filtered.length === 0 && (
                 <li className="px-3 py-10 text-center text-[14px] text-navy/55">
-                  No categories match “{query.trim()}”.
+                  No {type} match “{query.trim()}”.
                 </li>
               )}
 
@@ -433,8 +441,9 @@ export default function CategorySlider({ grouped }) {
                         (isActive ? "bg-brand/[0.07] text-brand" : "text-navy")
                       }
                     >
-                      <span className="min-w-0 flex-1 truncate">{c.name}</span>
+                      <span className="min-w-0 flex-1 break-words leading-snug">{c.name}</span>
 
+                      {c.items && (
                       <span
                         className={
                           "grid h-6 min-w-6 shrink-0 place-items-center rounded-lg px-1.5 text-[11px] font-extrabold ring-1 " +
@@ -445,6 +454,7 @@ export default function CategorySlider({ grouped }) {
                       >
                         {c.items.length}
                       </span>
+                      )}
 
                       <span className="grid h-5 w-5 shrink-0 place-items-center">
                         {isActive && (

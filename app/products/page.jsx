@@ -50,7 +50,6 @@ export default function ProductsPage() {
 
       <CategorySlider grouped={grouped} />
 
-      {/* extra bottom padding on mobile keeps the last cards clear of the floating WhatsApp button */}
       <section className="bg-soft pb-28 pt-2 md:pb-20 md:pt-4">
         <div className="section-pad">
           {grouped.map((c, i) => (
