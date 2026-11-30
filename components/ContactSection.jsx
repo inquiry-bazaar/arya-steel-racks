@@ -58,24 +58,94 @@ const initialFormData = {
 
 const HOVER = "[@media(hover:hover)]";
 
+/* ---------- Validation helpers ---------- */
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+
+// Accepts 9876543210, +91 98765 43210, 098765-43210 -> returns 10 digits
+const normalizePhone = (raw) => {
+  let digits = raw.replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+  else if (digits.length === 11 && digits.startsWith("0"))
+    digits = digits.slice(1);
+  return digits;
+};
+
+const validateField = (name, value) => {
+  const v = value.trim();
+  switch (name) {
+    case "name":
+      if (!v) return "Please enter your name.";
+      if (v.length < 2) return "Name is too short.";
+      return "";
+    case "email":
+      if (!v) return "Please enter your email address.";
+      if (!EMAIL_REGEX.test(v))
+        return "Enter a valid email, e.g. you@example.com.";
+      return "";
+    case "phone":
+      if (!v) return "Please enter your phone number.";
+      if (!/^[6-9]\d{9}$/.test(normalizePhone(v)))
+        return "Enter a valid 10-digit mobile number.";
+      return "";
+    case "requirement":
+      return v ? "" : "Please select your requirement.";
+    default:
+      return "";
+  }
+};
+
 export default function ContactSection() {
   const [formData, setFormData] = useState(initialFormData);
+  const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState("");
   const [whatsappUrl, setWhatsappUrl] = useState("");
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
+    let { name, value } = e.target;
+
+    // Phone: allow only digits, +, spaces and dashes
+    if (name === "phone") value = value.replace(/[^\d+\s-]/g, "");
+
     setFormData((prev) => ({ ...prev, [name]: value }));
+
+    // Once a field shows an error, re-check it while typing
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
+    }
+  };
+
+  const handleBlur = (e) => {
+    const { name, value } = e.target;
+    setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
+  };
+
+  const validateAll = () => {
+    const newErrors = {};
+    ["name", "email", "phone", "requirement"].forEach((field) => {
+      const msg = validateField(field, formData[field]);
+      if (msg) newErrors[field] = msg;
+    });
+    setErrors(newErrors);
+
+    const firstInvalid = Object.keys(newErrors)[0];
+    if (firstInvalid) document.getElementById(firstInvalid)?.focus();
+    return Object.keys(newErrors).length === 0;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!validateAll()) return;
+
     setLoading(true);
     setStatus("");
 
-    const { name, company, email, phone, requirement, message } = formData;
+    const { company, message, requirement } = formData;
+    const name = formData.name.trim();
+    const email = formData.email.trim().toLowerCase();
+    const phone = normalizePhone(formData.phone); // 10 digits
 
     try {
       const websiteUrl = window.location.hostname + window.location.pathname;
@@ -120,6 +190,7 @@ Contact: ${phone}`;
       setWhatsappUrl(waUrl);
       setSubmitted(true);
       setFormData(initialFormData);
+      setErrors({});
 
       setTimeout(() => {
         window.open(waUrl, "_blank", "noopener,noreferrer");
@@ -352,6 +423,7 @@ Contact: ${phone}`;
                 ) : (
                   <form
                     onSubmit={handleSubmit}
+                    noValidate
                     className="space-y-5 sm:space-y-6"
                   >
                     {/* Name and company */}
@@ -365,6 +437,8 @@ Contact: ${phone}`;
                         required
                         value={formData.name}
                         onChange={handleChange}
+                        onBlur={handleBlur}
+                        error={errors.name}
                       />
 
                       <FormField
@@ -391,6 +465,8 @@ Contact: ${phone}`;
                         required
                         value={formData.email}
                         onChange={handleChange}
+                        onBlur={handleBlur}
+                        error={errors.email}
                       />
 
                       <FormField
@@ -400,10 +476,13 @@ Contact: ${phone}`;
                         inputMode="tel"
                         autoComplete="tel"
                         placeholder="+91 XXXXX XXXXX"
+                        maxLength={16}
                         icon={Phone}
                         required
                         value={formData.phone}
                         onChange={handleChange}
+                        onBlur={handleBlur}
+                        error={errors.phone}
                       />
                     </div>
 
@@ -422,8 +501,17 @@ Contact: ${phone}`;
                           name="requirement"
                           value={formData.requirement}
                           onChange={handleChange}
+                          onBlur={handleBlur}
                           required
-                          className={`${inputClass} appearance-none pr-11 sm:pr-12`}
+                          aria-invalid={!!errors.requirement}
+                          aria-describedby={
+                            errors.requirement ? "requirement-error" : undefined
+                          }
+                          className={`${inputClass} appearance-none pr-11 sm:pr-12 ${
+                            errors.requirement
+                              ? "!border-red-500 focus:!ring-red-100"
+                              : ""
+                          }`}
                         >
                           <option value="" disabled>
                             Select your requirement
@@ -437,6 +525,16 @@ Contact: ${phone}`;
 
                         <ArrowRight className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 rotate-90 text-[#35445E] sm:right-5 sm:h-[19px] sm:w-[19px]" />
                       </div>
+
+                      {errors.requirement && (
+                        <p
+                          id="requirement-error"
+                          role="alert"
+                          className="mt-1.5 text-sm font-medium text-red-600"
+                        >
+                          {errors.requirement}
+                        </p>
+                      )}
                     </div>
 
                     {/* Message */}
@@ -532,6 +630,7 @@ function FormField({
   required = false,
   value,
   onChange,
+  error,
   ...rest
 }) {
   return (
@@ -551,10 +650,24 @@ function FormField({
           required={required}
           value={value}
           onChange={onChange}
-          className={inputClass}
+          aria-invalid={!!error}
+          aria-describedby={error ? `${name}-error` : undefined}
+          className={`${inputClass} ${
+            error ? "!border-red-500 focus:!ring-red-100" : ""
+          }`}
           {...rest}
         />
       </div>
+
+      {error && (
+        <p
+          id={`${name}-error`}
+          role="alert"
+          className="mt-1.5 text-sm font-medium text-red-600"
+        >
+          {error}
+        </p>
+      )}
     </div>
   );
 }

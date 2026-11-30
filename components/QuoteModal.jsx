@@ -22,6 +22,58 @@ const IMAGE_SRC = "/departmental_racks.webp";
 const field =
   "w-full rounded-xl border border-brand-100 bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20";
 
+const fieldError = "!border-red-500 focus:!ring-red-100";
+
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+
+const normalizePhone = (raw) => {
+  let digits = raw.replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+  else if (digits.length === 11 && digits.startsWith("0"))
+    digits = digits.slice(1);
+  return digits;
+};
+
+const validateField = (name, value) => {
+  const v = (value || "").trim();
+  switch (name) {
+    case "name":
+      if (!v) return "Please enter your name.";
+      if (v.length < 2) return "Name is too short.";
+      return "";
+    case "email":
+      if (!v) return "Please enter your email address.";
+      if (!EMAIL_REGEX.test(v))
+        return "Enter a valid email, e.g. you@example.com.";
+      return "";
+    case "phone":
+      if (!v) return "Please enter your phone number.";
+      if (!/^[6-9]\d{9}$/.test(normalizePhone(v)))
+        return "Enter a valid 10-digit mobile number.";
+      return "";
+    case "product":
+      return v ? "" : "Please select a product.";
+    default:
+      return "";
+  }
+};
+
+const VALIDATED_FIELDS = ["name", "email", "phone", "product"];
+
+function ErrorText({ id, message }) {
+  if (!message) return null;
+  return (
+    <p
+      id={id}
+      role="alert"
+      className="mt-1.5 text-xs font-medium text-red-600 sm:text-sm"
+    >
+      {message}
+    </p>
+  );
+}
+
 export default function QuoteModal({ open, onClose, product }) {
   const productOptions =
     product && !products.includes(product) ? [product, ...products] : products;
@@ -30,6 +82,7 @@ export default function QuoteModal({ open, onClose, product }) {
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState("");
   const [whatsappUrl, setWhatsappUrl] = useState("");
+  const [errors, setErrors] = useState({});
 
   const whatsappTimer = useRef(null);
   const closeTimer = useRef(null);
@@ -69,28 +122,62 @@ export default function QuoteModal({ open, onClose, product }) {
         setLoading(false);
         setStatus("");
         setWhatsappUrl("");
+        setErrors({});
       }, 300);
       return () => clearTimeout(t);
     }
   }, [open]);
 
+  // Form-level handlers (change and blur events bubble up from the fields)
+  function handleChange(e) {
+    const { name } = e.target;
+
+    // Phone: allow only digits, +, spaces and dashes
+    if (name === "phone") {
+      e.target.value = e.target.value.replace(/[^\d+\s-]/g, "");
+    }
+
+    // Once a field shows an error, re-check it while typing
+    if (errors[name]) {
+      const msg = validateField(name, e.target.value);
+      setErrors((prev) => ({ ...prev, [name]: msg }));
+    }
+  }
+
+  function handleBlur(e) {
+    const { name, value } = e.target;
+    if (!VALIDATED_FIELDS.includes(name)) return;
+    setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
+  }
+
   async function handleSubmit(e) {
     e.preventDefault();
-    const form = Object.fromEntries(new FormData(e.currentTarget));
+    const formEl = e.currentTarget;
+    const form = Object.fromEntries(new FormData(formEl));
+
+    // Validate everything before sending
+    const newErrors = {};
+    VALIDATED_FIELDS.forEach((fieldName) => {
+      const msg = validateField(fieldName, form[fieldName]);
+      if (msg) newErrors[fieldName] = msg;
+    });
+    setErrors(newErrors);
+
+    const firstInvalid = Object.keys(newErrors)[0];
+    if (firstInvalid) {
+      formEl.elements[firstInvalid]?.focus();
+      return;
+    }
+
     const currentSession = session.current;
 
     setLoading(true);
     setStatus("");
 
-    const {
-      name,
-      company,
-      phone,
-      email,
-      product: selectedProduct,
-      quantity,
-      message,
-    } = form;
+    const { company, product: selectedProduct, quantity, message } = form;
+    const name = form.name.trim();
+    const email = form.email.trim().toLowerCase();
+    const phone = normalizePhone(form.phone); // 10 digits
 
     try {
       const websiteUrl = window.location.hostname + window.location.pathname;
@@ -277,50 +364,107 @@ Contact: ${phone}`;
                       tailored quote.
                     </p>
 
-                    <form onSubmit={handleSubmit} className="mt-6 grid gap-4">
-                      <input
-                        name="name"
-                        required
-                        placeholder="Full name *"
-                        className={field}
-                      />
+                    <form
+                      onSubmit={handleSubmit}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      noValidate
+                      className="mt-6 grid gap-4"
+                    >
+                      <div>
+                        <input
+                          name="name"
+                          required
+                          autoComplete="name"
+                          placeholder="Full name *"
+                          aria-invalid={!!errors.name}
+                          aria-describedby={
+                            errors.name ? "name-error" : undefined
+                          }
+                          className={`${field} ${
+                            errors.name ? fieldError : ""
+                          }`}
+                        />
+                        <ErrorText id="name-error" message={errors.name} />
+                      </div>
+
                       <input
                         name="company"
+                        autoComplete="organization"
                         placeholder="Company name"
                         className={field}
                       />
+
                       <div className="grid gap-4 sm:grid-cols-2">
-                        <input
-                          name="phone"
-                          type="tel"
+                        <div className="min-w-0">
+                          <input
+                            name="phone"
+                            type="tel"
+                            inputMode="tel"
+                            autoComplete="tel"
+                            maxLength={16}
+                            required
+                            placeholder="Phone *"
+                            aria-invalid={!!errors.phone}
+                            aria-describedby={
+                              errors.phone ? "phone-error" : undefined
+                            }
+                            className={`${field} ${
+                              errors.phone ? fieldError : ""
+                            }`}
+                          />
+                          <ErrorText id="phone-error" message={errors.phone} />
+                        </div>
+
+                        <div className="min-w-0">
+                          <input
+                            name="email"
+                            type="email"
+                            inputMode="email"
+                            autoComplete="email"
+                            required
+                            placeholder="Email *"
+                            aria-invalid={!!errors.email}
+                            aria-describedby={
+                              errors.email ? "email-error" : undefined
+                            }
+                            className={`${field} ${
+                              errors.email ? fieldError : ""
+                            }`}
+                          />
+                          <ErrorText id="email-error" message={errors.email} />
+                        </div>
+                      </div>
+
+                      <div>
+                        <select
+                          key={product || "none"}
+                          name="product"
+                          defaultValue={product || ""}
                           required
-                          placeholder="Phone *"
-                          className={field}
-                        />
-                        <input
-                          name="email"
-                          type="email"
-                          required
-                          placeholder="Email *"
-                          className={field}
+                          aria-invalid={!!errors.product}
+                          aria-describedby={
+                            errors.product ? "product-error" : undefined
+                          }
+                          className={`${field} ${
+                            errors.product ? fieldError : ""
+                          }`}
+                        >
+                          <option value="" disabled>
+                            Select a product *
+                          </option>
+                          {productOptions.map((p) => (
+                            <option key={p} value={p}>
+                              {p}
+                            </option>
+                          ))}
+                        </select>
+                        <ErrorText
+                          id="product-error"
+                          message={errors.product}
                         />
                       </div>
-                      <select
-                        key={product || "none"}
-                        name="product"
-                        defaultValue={product || ""}
-                        required
-                        className={field}
-                      >
-                        <option value="" disabled>
-                          Select a product *
-                        </option>
-                        {productOptions.map((p) => (
-                          <option key={p} value={p}>
-                            {p}
-                          </option>
-                        ))}
-                      </select>
+
                       <input
                         name="quantity"
                         placeholder="Required quantity (e.g. 10 racks)"

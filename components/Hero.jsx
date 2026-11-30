@@ -49,7 +49,6 @@ function CountCard() {
 export default function Hero() {
   const [quoteOpen, setQuoteOpen] = useState(false);
 
-  // (the old version called setMega / setMenuOpen, which only exist in Navbar and would crash on click)
   const openQuote = () => setQuoteOpen(true);
   const closeQuote = useCallback(() => setQuoteOpen(false), []);
 
@@ -69,7 +68,6 @@ export default function Hero() {
         <div className="absolute inset-0" style={{ background: MOBILE_VEIL }} />
       </div>
 
-      {/* ============ DESKTOP decorations (unchanged) ============ */}
       <div
         className="pointer-events-none absolute left-0 top-0 hidden h-full w-[48%] bg-gradient-to-r from-white/70 to-transparent lg:block"
         style={{ clipPath: "polygon(0 0, 100% 0, 78% 100%, 0 100%)" }}
@@ -85,7 +83,6 @@ export default function Hero() {
         }}
       />
 
-      {/* ============ Content ============ */}
       <div className="section-pad relative z-10 flex items-center pb-6 pt-2 sm:pt-6 lg:min-h-[640px] lg:pb-16 lg:pt-8">
         {/* Desktop slanted image */}
         <motion.div
