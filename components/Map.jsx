@@ -1,5 +1,5 @@
 export default function Map({
-  address = "Arya Industry Ground Floor Plote AT Kh No-13. 18/1 And 8 G Near Cocacola Factory Najafgarh South West Delhi-110043",
+  address = "Arya Industry Ground Floor Plot AT Kh No-13. 18/1 And 8 G Near Cocacola Factory Najafgarh South West Delhi-110043",
   title = "Arya Industry location",
   zoom = 15,
   height = 450,

@@ -4,7 +4,7 @@ import Link from "next/link";
 const COMPANY = "ARYA INDUSTRY STEEL RACKS";
 const EMAIL = "aryaindustry36@gmail.com";
 const PHONE = "+918587901795";
-const ADDRESS = "Arya Industry Ground Floor Plote AT Kh No-13. 18/1 And 8 G Near Cocacola Factory Najafgarh South West Delhi-110043";
+const ADDRESS = "Arya Industry Ground Floor Plot AT Kh No-13. 18/1 And 8 G Near Cocacola Factory Najafgarh South West Delhi-110043";
 
 export const metadata = {
   title: `Privacy Policy | Arya Insulation Pvt. Ltd.`,
