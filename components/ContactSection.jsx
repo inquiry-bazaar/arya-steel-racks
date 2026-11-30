@@ -44,7 +44,7 @@ const contactDetails = [
     icon: MapPin,
     label: "Visit Us",
     value: "New Delhi, India",
-    href: "https://maps.app.goo.gl/tZeM2MWPVeogfQP29",
+    href: "https://www.google.com/maps/search/?api=1&query=28.620564%2C76.995915",
   },
 ];
 
