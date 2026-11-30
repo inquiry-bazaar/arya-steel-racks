@@ -19,13 +19,9 @@ const LEFT_ART = "/hero-left.jpg";
 const SLANT = "polygon(33% 0, 100% 0, 100% 100%, 0 100%)";
 const SWOOSH = "polygon(40.5% 0, 27% 0, 0 92%, 0 103%)";
 
-// White veil over the mobile background image: strong behind the text, fading out
-// at the bottom so the photo shows clearly behind the stat cards.
 const MOBILE_VEIL =
   "linear-gradient(to bottom, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.88) 50%, rgba(255,255,255,0.2) 100%)";
 
-/* Stat cards are used twice: pinned over the image on desktop,
-   and in a row at the bottom of the hero on phones. */
 function BuiltCard() {
   return (
     <div className="glass-card flex animate-float items-center gap-2 px-3 py-2.5 sm:gap-3 sm:px-5 sm:py-3">

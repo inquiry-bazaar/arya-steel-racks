@@ -6081,7 +6081,7 @@ export const raw = [
   },
   {
     title: "Pegboard Wall Retail Display Panel",
-    image: "/products/",
+    image: "/products/pegboard-wall-retail-display-panel-green.webp",
     category: "Wall Panel & Promotional Retail Display Racks",
     subtitle: "",
     desc: "Looking for a practical pegboard display wall solution? Arya Insulation Pvt Ltd manufactures the pegboard wall retail display panel with an MS steel primary structure for wall-side merchandising in retail shops and showrooms. The layout, dimensions, display levels and finish can be planned according to your merchandise and store space.",
