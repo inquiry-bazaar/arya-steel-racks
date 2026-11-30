@@ -215,7 +215,6 @@ function FeatureCard({ item }) {
   );
 }
 
-const HEADING = ["Your", "Trusted", "Partner", "in", "Retail", "Storage", "Solutions"];
 
 export default function WhyChooseUs() {
   const [videoOpen, setVideoOpen] = useState(false);
@@ -395,22 +394,16 @@ export default function WhyChooseUs() {
               Why Choose Us
             </motion.span>
 
-            <motion.h2
-              variants={stagger(0.05)}
-              className="mt-4 max-w-[600px] text-[34px] font-extrabold leading-[1.15] tracking-tight sm:text-[44px]"
-            >
-              {HEADING.map((w) => (
-                <motion.span key={w} variants={word} className="mr-[0.26em] inline-block">
-                  {w === "Retail" ? (
-                    <span className="inline-block bg-gradient-to-r from-brand-600 via-brand-400 to-brand-600 bg-clip-text text-transparent">
-                      {w}
-                    </span>
-                  ) : (
-                    w
-                  )}
-                </motion.span>
-              ))}
-            </motion.h2>
+        <motion.h2
+  variants={rise}
+  className="mt-4 max-w-[600px] text-[34px] font-extrabold leading-[1.15] tracking-tight sm:text-[44px]"
+>
+  Your Trusted Partner in{" "}
+  <span className="bg-gradient-to-r from-brand-600 via-brand-400 to-brand-600 bg-clip-text text-transparent">
+    Retail
+  </span>{" "}
+  Storage Solutions
+</motion.h2>
 
             <motion.p variants={rise} className="mt-5 max-w-[520px] text-[15px] leading-relaxed text-navy/80">
               Established in 2011, we make display racks with high-quality raw material and test every range for rust resistance, finishing, strength and smoothness.
