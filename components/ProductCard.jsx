@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
-const WHATSAPP_NUMBER = "919999999999"; 
-const PHONE_NUMBER = "+919999999999";
+const WHATSAPP_NUMBER = "918587901795"; 
+const PHONE_NUMBER = "+918587901795";
 
 const getHref = (p) => p.href ?? `/products/${p.slug}`;
 
