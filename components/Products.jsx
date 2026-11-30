@@ -181,14 +181,14 @@ export default function Products() {
                             >
                               {item.title}
                             </h3>
-                            {item.subtitle && (
+                            {/* {item.subtitle && (
                               <p
                                 className="product-sub mt-0.5 truncate text-[11.5px] text-navy/60 transition-colors duration-500
                                   group-[.swiper-slide-active]/slide:text-white/90"
                               >
                                 {item.subtitle}
                               </p>
-                            )}
+                            )} */}
                           </div>
                           <span
                             className="product-arrow flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-orange-400 to-brand text-white shadow-orange transition-all duration-500
