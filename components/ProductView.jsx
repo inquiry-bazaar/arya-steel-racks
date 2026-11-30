@@ -367,7 +367,7 @@ export default function ProductView({ product, category, related, details, waNum
         backgroundImage="/products_banner.png"
         breadcrumbs={[
           { label: "Home", href: "/" },
-          { label: category.name, href: category.slug },
+{ label: category.name, href: `/${category.slug}` },
           { label: product.title },
         ]}
       />

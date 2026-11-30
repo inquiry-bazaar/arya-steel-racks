@@ -58,7 +58,6 @@ const initialFormData = {
 
 const HOVER = "[@media(hover:hover)]";
 
-/* ---------- Validation helpers ---------- */
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
 
@@ -216,7 +215,6 @@ Contact: ${phone}`;
                 <div className="absolute bottom-36 left-10 h-32 w-32 rounded-full bg-blue-400/10 blur-3xl" />
               </div>
 
-              {/* Heading */}
               <motion.div
                 initial={{ opacity: 0, y: 25 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -601,7 +599,6 @@ Contact: ${phone}`;
   );
 }
 
-/* ---------- Shared field styles (smaller on phones, original size from sm up) ---------- */
 const labelClass =
   "mb-2 block text-[15px] font-bold text-[#101B35] sm:mb-3 sm:text-[16px]";
 

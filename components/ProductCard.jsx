@@ -4,7 +4,7 @@ import Link from "next/link";
 const WHATSAPP_NUMBER = "918587901795"; 
 const PHONE_NUMBER = "+918587901795";
 
-const getHref = (p) => p.href ?? `/products/${p.slug}`;
+const getHref = (p) => p.href ?? `/${p.slug}`;
 
 function RackIcon({ className = "" }) {
   return (

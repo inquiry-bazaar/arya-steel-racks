@@ -1472,12 +1472,12 @@ export const raw = [
     category: "Fruit & Vegetable Retail Display Racks",
     subtitle: "",
     desc: "Looking for a practical vegetable display rack solution? Arya Insulation Pvt Ltd manufactures the vegetable retail display rack with an MS steel primary structure for fruit shops, vegetable markets and supermarket produce sections. The layout, dimensions, display levels and finish can be planned according to your merchandise and store space.",
-    page: "3-tier-vegetable-retail-display-rack",
+    page: "vegetable-retail-display-rack",
     alts: ["Vegetable Retail Display Rack"],
     details: {
       seo: {
         primaryKeyword: "vegetable display rack",
-        url: "/3-tier-vegetable-retail-display-rack/",
+        url: "/vegetable-retail-display-rack/",
         title: "Vegetable Retail Display Rack Manufacturer | Arya Insulation",
         description: "Arya Insulation Pvt Ltd makes vegetable display rack in MS steel. Enquire for custom sizes, finishes and retail display layouts.",
       },
