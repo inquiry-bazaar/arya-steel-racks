@@ -160,10 +160,17 @@ export default function Navbar() {
         setMega(false);
       }
     };
+    const onKey = (e) => {
+      if (e.key === "Escape") setMega(false);
+    };
 
     document.addEventListener("click", onClick);
+    document.addEventListener("keydown", onKey);
 
-    return () => document.removeEventListener("click", onClick);
+    return () => {
+      document.removeEventListener("click", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
   }, [mega]);
 
   const catProducts = useMemo(() => {
@@ -283,12 +290,12 @@ export default function Navbar() {
 
       {/* Mega Menu (desktop only) */}
       {mega && (
-        <div className="hidden xl:block">
+        <div className="pointer-events-none absolute inset-x-0 top-full hidden xl:block">
           <div
-            className={`mx-auto grid max-w-[1300px] grid-cols-[280px_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-6 overflow-hidden rounded-b-[28px] border-t border-[#e6ecf7] bg-white p-6 shadow-[0_24px_60px_rgba(20,40,90,0.18)] xl:grid-cols-[360px_minmax(0,1fr)] ${
+            className={`pointer-events-auto mx-auto grid max-w-[1300px] grid-cols-[280px_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-6 overflow-hidden rounded-b-[28px] border-t border-[#e6ecf7] bg-white p-6 shadow-[0_24px_60px_rgba(20,40,90,0.18)] xl:grid-cols-[360px_minmax(0,1fr)] ${
               scrolled
-                ? "h-[min(680px,calc(100vh-100px))]"
-                : "h-[min(680px,calc(100vh-140px))]"
+                ? "h-[min(560px,calc(100vh-160px))]"
+                : "h-[min(560px,calc(100vh-200px))]"
             }`}
           >
             {/* Categories List */}
