@@ -9,6 +9,7 @@ import ProductCatalog from "@/components/ProductCatalog";
 import CTABanner from "@/components/CTABanner";
 import VideoShorts from "@/components/VideoShorts";
 import AboutUs from "@/components/AboutUs";
+import DelhiRackPriceSection from "@/components/DelhiRackPriceSection";
 
 export default function Home() {
   return (
@@ -21,6 +22,7 @@ export default function Home() {
       <VideoShorts/>
       <Testimonials/>
       <Industries/>
+      <DelhiRackPriceSection/>
       <Process /> 
       <FAQ />
       <CTABanner/>
