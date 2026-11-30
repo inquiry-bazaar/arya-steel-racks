@@ -22,7 +22,6 @@ const STAT_ICONS = {
 };
 
 const IMAGE_FIT = "contain";
-const CTA_HREF = "#contact";
 const STAGGER = 0.18; // seconds between each card starting
 const PERSPECTIVE = 1600;
 
@@ -33,8 +32,8 @@ const GLASS =
   "shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_10px_22px_rgba(20,30,50,0.20)]";
 
 const GLOSS =
-  "pointer-events-none absolute inset-0 bg-gradient-to-br from-white/25 via-transparent to-transparent"; 
-  const SHEEN =
+  "pointer-events-none absolute inset-0 bg-gradient-to-br from-white/25 via-transparent to-transparent";
+const SHEEN =
   "pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,transparent_28%,rgba(255,255,255,0.65)_46%,rgba(255,255,255,0.08)_56%,transparent_70%)]";
 
 // deterministic pseudo-random number in [0, 1) so the layout is stable between renders
@@ -177,10 +176,9 @@ function CubeField({ show, delay, seed, size, item }) {
   );
 }
 
-
 function Tile({ step, seed = 1, size = 44, cubes = false, item, gridInView, desktop, className = "", children }) {
   const ref = useRef(null);
-  const selfInView = useInView(ref, { once: false, amount: 0.2 });   // was once: true
+  const selfInView = useInView(ref, { once: false, amount: 0.2 });
   const show = desktop ? gridInView : selfInView;
   const delay = desktop ? step * STAGGER : 0;
 
@@ -224,7 +222,7 @@ function Tile({ step, seed = 1, size = 44, cubes = false, item, gridInView, desk
       >
         {children}
       </motion.div>
-{cubes && !gone && <CubeField show={show} delay={delay} seed={seed} size={size} item={item} />}
+      {cubes && !gone && <CubeField show={show} delay={delay} seed={seed} size={size} item={item} />}
     </div>
   );
 }
@@ -270,7 +268,7 @@ function ImageCard({ item, active, onSelect }) {
         <Picture item={item} />
       </span>
       <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-black/75 to-transparent px-4 pb-3 pt-8 text-left text-xs font-bold uppercase tracking-[0.12em] text-white">
-        <span className="truncate">{item.name}</span>
+        <span className="line-clamp-2">{item.name}</span>
         <ArrowRight className="h-4 w-4 flex-none transition-transform group-hover:translate-x-1" />
       </span>
     </button>
@@ -304,13 +302,13 @@ function HeroCard({ item, dir }) {
           transition={{ duration: 0.6, ease: EASE_OUT }}
           className="absolute inset-0"
         >
-          <div className={cover ? "absolute inset-0" : ""}>
+          <div className={cover ? "absolute inset-0" : "h-full w-full"}>
             <Picture item={item} />
           </div>
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
 
           <div className="absolute inset-x-0 bottom-0 px-4 pb-5 text-center md:pb-7">
-            <h3 className="text-2xl font-extrabold uppercase leading-tight tracking-[0.18em] text-white md:text-3xl xl:text-4xl">
+            <h3 className="text-2xl font-extrabold uppercase leading-tight tracking-[0.18em] text-white md:text-3xl 2xl:text-4xl">
               {item.name}
             </h3>
             <ul className="mt-4 flex flex-wrap justify-center gap-2">
@@ -336,11 +334,10 @@ function HeroCard({ item, dir }) {
 }
 
 const creamCard =
-  "flex h-full w-full flex-col justify-between gap-3 overflow-hidden rounded-2xl bg-[#f1ebdf] p-5 text-[#2b2823] xl:p-6";
+  "flex h-full w-full flex-col justify-between gap-3 overflow-hidden rounded-2xl bg-[#f1ebdf] p-5 text-[#2b2823] 2xl:p-6";
 const label = "text-[0.65rem] font-semibold uppercase tracking-[0.18em] opacity-60";
-const heading = "text-xl font-bold uppercase leading-tight xl:text-2xl";
+const heading = "text-xl font-bold uppercase leading-tight 2xl:text-2xl";
 const body = "text-[0.8rem] leading-relaxed opacity-75";
-
 
 function CategoryDeck({ industries, active, onSelect }) {
   const N = industries.length;
@@ -349,7 +346,7 @@ function CategoryDeck({ industries, active, onSelect }) {
 
   return (
     <div
-      className="flex h-full w-full flex-col gap-3 overflow-hidden rounded-2xl bg-gradient-to-br from-[#33312b] to-[#1c1b17] p-5 text-[#f1ebdf] xl:p-6"
+      className="flex h-full w-full flex-col gap-3 overflow-hidden rounded-2xl bg-gradient-to-br from-[#33312b] to-[#1c1b17] p-5 text-[#f1ebdf] 2xl:p-6"
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") go(1);
         if (e.key === "ArrowLeft") go(-1);
@@ -379,7 +376,7 @@ function CategoryDeck({ industries, active, onSelect }) {
         </div>
       </div>
 
-      <div className="h-px w-full bg-white/15">
+      <div className="h-px w-full shrink-0 bg-white/15">
         <motion.div
           className="h-full bg-[#c9a45c]"
           animate={{ width: `${((active + 1) / N) * 100}%` }}
@@ -387,7 +384,7 @@ function CategoryDeck({ industries, active, onSelect }) {
         />
       </div>
 
-      <div className="min-h-0">
+      <div className="shrink-0">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={current.name}
@@ -402,7 +399,7 @@ function CategoryDeck({ industries, active, onSelect }) {
         </AnimatePresence>
       </div>
 
-      <div className="mt-auto flex max-h-[4.75rem] flex-wrap gap-1.5 overflow-y-auto pr-1 [scrollbar-width:thin]">
+      <div className="mt-auto flex flex-wrap gap-1.5 pr-1 [scrollbar-width:thin] xl:min-h-0 xl:max-h-[4.75rem] xl:overflow-y-auto">
         {industries.map((item, i) => {
           const on = i === active;
           return (
@@ -443,12 +440,12 @@ export default function Industries({
 }) {
   const [active, setActive] = useState(0);
   const [dir, setDir] = useState(1);
+  const [quoteOpen, setQuoteOpen] = useState(false);
   const gridRef = useRef(null);
-const gridInView = useInView(gridRef, { once: false, amount: 0.25 });  
-  const desktop = useMediaQuery("(min-width: 1024px)");
-const [quoteOpen, setQuoteOpen] = useState(false);
-const openQuote = () => setQuoteOpen(true); 
+  const gridInView = useInView(gridRef, { once: false, amount: 0.25 });
+  const desktop = useMediaQuery("(min-width: 1280px)");
 
+  const openQuote = () => setQuoteOpen(true);
   const closeQuote = useCallback(() => setQuoteOpen(false), []);
 
   const N = industries.length;
@@ -488,13 +485,12 @@ const openQuote = () => setQuoteOpen(true);
             {subtitle && <p className="mt-2 text-sm opacity-70">{subtitle}</p>}
           </header>
 
-          <div
-            ref={gridRef}
-            className="grid grid-cols-2 gap-3 lg:flex lg:flex-col"
-          >
-            <div className="contents lg:grid lg:h-[clamp(440px,38vw,540px)] lg:grid-cols-[173fr_410fr_170fr] lg:grid-rows-[minmax(0,1fr)] lg:gap-3">
-              <div className="contents lg:grid lg:min-h-0 lg:grid-rows-[188fr_216fr] lg:gap-3">
-                <Tile {...reveal} cubes step={1} seed={1} className="order-2 col-span-2 lg:order-none lg:col-span-1">
+          <div ref={gridRef} className="grid grid-cols-2 gap-3 xl:flex xl:flex-col">
+            {/* ---------- TOP ROW ---------- */}
+            <div className="contents xl:grid xl:h-[clamp(500px,38vw,560px)] xl:grid-cols-[173fr_410fr_170fr] xl:grid-rows-[minmax(0,1fr)] xl:gap-3">
+              {/* left column */}
+              <div className="contents xl:grid xl:min-h-0 xl:grid-rows-[auto_minmax(0,1fr)] xl:gap-3">
+                <Tile {...reveal} cubes step={1} seed={1} className="order-2 col-span-2 md:col-span-1 xl:order-none">
                   <div className={creamCard}>
                     <p className={label}>{eyebrow}</p>
                     <h3 className={heading}>
@@ -502,29 +498,27 @@ const openQuote = () => setQuoteOpen(true);
                       <br />
                       the shelf
                     </h3>
-                    <p className={body}>
-                      Display racks planned around the way each store sells.
-                    </p>
+                    <p className={body}>Display racks planned around the way each store sells.</p>
                     <p className={label}>{pad(N)} store types</p>
                   </div>
                 </Tile>
-                <Tile {...reveal} step={1} className="order-3 h-40 sm:h-52 lg:order-none lg:h-auto">
+                <Tile {...reveal} step={1} className="order-3 h-40 sm:h-52 md:h-64 xl:order-none xl:h-auto">
                   {imageCard(0)}
                 </Tile>
               </div>
 
               {/* centre hero */}
-              <Tile {...reveal} step={2} className="order-1 col-span-2 h-[340px] sm:h-[400px] lg:order-none lg:col-span-1 lg:h-auto">
+              <Tile {...reveal} step={2} className="order-1 col-span-2 h-[340px] sm:h-[400px] md:h-[460px] xl:order-none xl:col-span-1 xl:h-auto">
                 <HeroCard item={current} dir={dir} />
               </Tile>
 
               {/* right column */}
-              <div className="contents lg:grid lg:min-h-0 lg:grid-rows-[225fr_178fr] lg:gap-3">
+              <div className="contents xl:grid xl:min-h-0 xl:grid-rows-[minmax(0,1fr)_auto] xl:gap-3">
                 {/* CORNER: top-right */}
-                <Tile {...reveal} cubes step={3} seed={4} className="order-4 h-40 sm:h-52 lg:order-none lg:h-auto">
+                <Tile {...reveal} cubes step={3} seed={4} className="order-4 h-40 sm:h-52 md:h-64 xl:order-none xl:h-auto">
                   {imageCard(1)}
                 </Tile>
-                <Tile {...reveal} step={4} className="order-5 col-span-2 lg:order-none lg:col-span-1">
+                <Tile {...reveal} step={4} className="order-5 col-span-2 md:order-2 md:col-span-1 xl:order-none">
                   <div className={creamCard}>
                     <p className={label}>Purposeful design</p>
                     <h3 className={heading}>
@@ -532,41 +526,39 @@ const openQuote = () => setQuoteOpen(true);
                       <br />
                       meets form
                     </h3>
-                    <p className={body}>
-                      Every rack is shaped to hold, show and sell your products.
-                    </p>
+                    <p className={body}>Every rack is shaped to hold, show and sell your products.</p>
                     <button
-                               type="button"
-                               onClick={openQuote}
-                               className="btn-orange !py-3 w-52"
-                             >
-                               Get a Quote
-                               <ArrowRight className="h-4 w-4" />
-                             </button>
+                      type="button"
+                      onClick={openQuote}
+                      className="btn-orange w-full max-w-52 shrink-0 justify-center whitespace-nowrap !px-4 !py-3"
+                    >
+                      Get a Quote
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
                   </div>
                 </Tile>
               </div>
             </div>
 
             {/* ---------- BOTTOM ROW ---------- */}
-            <div className="contents lg:grid lg:h-[clamp(210px,16.5vw,240px)] lg:grid-cols-[205fr_315fr_232fr] lg:grid-rows-[minmax(0,1fr)] lg:gap-3">
+            <div className="contents xl:grid xl:h-[290px] xl:grid-cols-[205fr_315fr_232fr] xl:grid-rows-[minmax(0,1fr)] xl:gap-3">
               {/* CORNER: bottom-left */}
-              <Tile {...reveal} cubes step={0} seed={6} className="order-6 h-40 sm:h-52 lg:order-none lg:h-auto">
+              <Tile {...reveal} cubes step={0} seed={6} className="order-6 h-40 sm:h-52 md:h-64 xl:order-none xl:h-auto">
                 {imageCard(2)}
               </Tile>
 
-              <Tile {...reveal} step={3} className="order-8 col-span-2 lg:order-none lg:col-span-1">
+              <Tile {...reveal} step={3} className="order-8 col-span-2 xl:order-none xl:col-span-1">
                 <CategoryDeck industries={industries} active={active} onSelect={select} />
               </Tile>
 
-              <Tile {...reveal} cubes step={2} seed={8} className="order-7 h-40 sm:h-52 lg:order-none lg:h-auto">
+              <Tile {...reveal} cubes step={2} seed={8} className="order-7 h-40 sm:h-52 md:h-64 xl:order-none xl:h-auto">
                 {imageCard(3)}
               </Tile>
             </div>
           </div>
         </div>
       </section>
-       <QuoteModal open={quoteOpen} onClose={closeQuote} />
+      <QuoteModal open={quoteOpen} onClose={closeQuote} />
     </MotionConfig>
   );
 }

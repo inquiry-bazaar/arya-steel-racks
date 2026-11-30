@@ -18,8 +18,7 @@ import TopBar from "./TopBar";
 import QuoteModal from "./QuoteModal";
 import { FaWhatsapp } from "react-icons/fa";
 
-
-const WHATSAPP_NUMBER = "+918587901795"; 
+const WHATSAPP_NUMBER = "918587901795";
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   "Hello Arya Display Rack, I would like to know more about your products."
 )}`;
@@ -201,10 +200,11 @@ export default function Navbar() {
         </div>
       </div>
 
-      <div className="section-pad flex h-[84px] items-center justify-between">
+      <div className="section-pad flex h-[84px] items-center justify-between gap-3">
         <Logo />
 
-        <nav className="hidden items-center gap-5 lg:flex xl:gap-8">
+        {/* Desktop Navigation */}
+        <nav className="hidden items-center gap-5 xl:flex 2xl:gap-8">
           {navLinks.map((link) => {
             const active = isActive(link);
 
@@ -216,7 +216,7 @@ export default function Navbar() {
                 onFocus={() => setMega(!!link.dropdown)}
                 aria-current={active ? "page" : undefined}
                 aria-haspopup={link.dropdown ? "true" : undefined}
-                className={`relative flex items-center gap-1 text-[16.5px] font-semibold transition hover:text-brand ${
+                className={`relative flex items-center gap-1 whitespace-nowrap text-[16.5px] font-semibold transition hover:text-brand ${
                   active || (link.dropdown && mega)
                     ? "text-brand"
                     : "text-navy"
@@ -243,43 +243,47 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* WhatsApp + Quote Buttons */}
-        <div className="hidden items-center gap-3 lg:flex">
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-bold text-[#073b1c] transition hover:bg-[#1ebe5a]"
-          >
-            <FaWhatsapp className="h-6 w-6 text-white" />
-            WhatsApp
-          </a>
+        {/* Header Actions */}
+        <div className="flex shrink-0 items-center gap-2">
+          {/* Tablet and desktop */}
+          <div className="hidden items-center gap-3 md:flex">
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat on WhatsApp"
+              className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full bg-[#25D366] text-sm font-bold text-[#073b1c] transition hover:bg-[#1ebe5a] 2xl:px-5"
+            >
+              <FaWhatsapp className="h-6 w-6 text-white" aria-hidden="true" />
+              <span className="hidden 2xl:inline">WhatsApp</span>
+            </a>
 
+            <button
+              type="button"
+              onClick={openQuote}
+              className="btn-orange whitespace-nowrap !px-5 !py-3"
+            >
+              Get a Quote
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
+
+          {/* Phone and tablet menu toggle */}
           <button
             type="button"
-            onClick={openQuote}
-            className="btn-orange !py-3"
+            className="grid h-11 w-11 place-items-center text-navy xl:hidden"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle menu"
+            aria-expanded={menuOpen}
           >
-            Get a Quote
-            <ArrowRight className="h-4 w-4" />
+            {menuOpen ? <X /> : <Menu />}
           </button>
         </div>
-
-        {/* Mobile Menu Toggle */}
-        <button
-          type="button"
-          className="lg:hidden"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-          aria-expanded={menuOpen}
-        >
-          {menuOpen ? <X /> : <Menu />}
-        </button>
       </div>
 
-      {/* Mega Menu */}
+      {/* Mega Menu (desktop only) */}
       {mega && (
-        <div>
+        <div className="hidden xl:block">
           <div
             className={`mx-auto grid max-w-[1300px] grid-cols-[280px_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-6 overflow-hidden rounded-b-[28px] border-t border-[#e6ecf7] bg-white p-6 shadow-[0_24px_60px_rgba(20,40,90,0.18)] xl:grid-cols-[360px_minmax(0,1fr)] ${
               scrolled
@@ -416,9 +420,15 @@ export default function Navbar() {
         </div>
       )}
 
-      {/* Mobile Menu */}
+      {/* Phone and Tablet Menu */}
       {menuOpen && (
-        <div className="max-h-[80vh] overflow-y-auto border-t bg-white px-6 pb-6 pt-3 lg:hidden">
+        <div
+          className={`overflow-y-auto overscroll-contain border-t bg-white px-6 pb-6 pt-3 xl:hidden ${
+            scrolled
+              ? "max-h-[calc(100dvh-84px)]"
+              : "max-h-[calc(100dvh-140px)]"
+          }`}
+        >
           {navLinks.map((link) => {
             const active = isActive(link);
 
@@ -428,7 +438,7 @@ export default function Navbar() {
                   <Link
                     href={link.href}
                     aria-current={active ? "page" : undefined}
-                    className={`block py-3 text-sm font-semibold transition ${
+                    className={`block py-3 pl-3 text-sm font-semibold transition ${
                       active ? "text-brand" : "text-navy"
                     }`}
                   >
@@ -451,7 +461,7 @@ export default function Navbar() {
                 </div>
 
                 {mobileProducts && (
-                  <div className="mb-2 ml-3 border-l-2 border-brand/30 pl-3">
+                  <div className="mb-2 ml-3 border-l-2 border-brand/30 pl-3 md:grid md:grid-cols-2 md:gap-x-6">
                     {categoryList.map((category) => {
                       const categoryActive = isCategoryActive(category.slug);
 
@@ -498,24 +508,27 @@ export default function Navbar() {
             );
           })}
 
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-bold text-[#073b1c]"
-          >
-            <FaWhatsapp size={28} aria-hidden="true" />
-            WhatsApp
-          </a>
+          {/* Phones only: tablets already show these in the header */}
+          <div className="md:hidden">
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-bold text-[#073b1c]"
+            >
+              <FaWhatsapp size={28} aria-hidden="true" />
+              WhatsApp
+            </a>
 
-          <button
-            type="button"
-            onClick={openQuote}
-            className="btn-orange mt-3 w-full justify-center"
-          >
-            Get a Quote
-            <ArrowRight className="h-4 w-4" />
-          </button>
+            <button
+              type="button"
+              onClick={openQuote}
+              className="btn-orange mt-3 w-full justify-center"
+            >
+              Get a Quote
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
         </div>
       )}
 
