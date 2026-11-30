@@ -257,7 +257,7 @@ export default function Footer() {
       <div className="relative z-10 bg-[#e5e7eb] border-t border-slate-300">
         <div className="max-w-[1450px] mx-auto px-6 md:px-12 py-5 flex flex-col md:flex-row justify-between items-center gap-3 text-center md:text-left">
           <p className="text-[13px] text-slate-600">
-            Copyright © {new Date().getFullYear()} Arya Insulation Pvt. Ltd. . All
+            Copyright © {new Date().getFullYear()} Arya Insulation Pvt. Ltd. All
             rights reserved.
           </p>
 
