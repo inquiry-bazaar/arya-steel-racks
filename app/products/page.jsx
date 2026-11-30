@@ -5,9 +5,9 @@ import { catalogue, categoryList } from "@/data/products";
 import BgHeader from "@/components/BgHeader";
 
 export const metadata = {
-  title: "All Products | Arya Display Rack, New Delhi",
+  title: "Display Steel Racks for Every Shop | Arya Insulation",
   description:
-    "Browse all supermarket display racks, garment racks, counters, trolleys and baskets by Arya Display Rack.",
+    "100 display steel racks for supermarket, grocery, fruit and vegetable, garment, shoe, medical, mobile and bakery shops. Custom sizes. Get a quote today.",
 };
 
 function Arrow({ className = "" }) {

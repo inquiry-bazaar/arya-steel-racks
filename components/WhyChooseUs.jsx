@@ -413,7 +413,7 @@ export default function WhyChooseUs() {
             </motion.h2>
 
             <motion.p variants={rise} className="mt-5 max-w-[520px] text-[15px] leading-relaxed text-navy/80">
-              Established in 2021, we make display racks with high-quality raw material and test every range for rust resistance, finishing, strength and smoothness.
+              Established in 2011, we make display racks with high-quality raw material and test every range for rust resistance, finishing, strength and smoothness.
             </motion.p>
 
             <motion.div variants={stagger(0.07)} className="mt-9 grid max-w-[620px] gap-4 sm:grid-cols-2">

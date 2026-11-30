@@ -540,9 +540,7 @@ export default function Industries({
               </div>
             </div>
 
-            {/* ---------- BOTTOM ROW ---------- */}
             <div className="contents xl:grid xl:h-[290px] xl:grid-cols-[205fr_315fr_232fr] xl:grid-rows-[minmax(0,1fr)] xl:gap-3">
-              {/* CORNER: bottom-left */}
               <Tile {...reveal} cubes step={0} seed={6} className="order-6 h-40 sm:h-52 md:h-64 xl:order-none xl:h-auto">
                 {imageCard(2)}
               </Tile>

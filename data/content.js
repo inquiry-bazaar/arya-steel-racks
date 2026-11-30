@@ -3,7 +3,7 @@ import { catalogue } from "./products";
 export const company = {
   name: "Arya Display Rack",
   tagline: "Manufacturer of Supermarket Display Racks & Shopping Trolleys",
-  established: 2021,
+  established: 2011,
   nature: "Manufacturer, Factory / Wholesale",
   ceo: "Sandeep Kumar",
   address: "Arya Industry Ground Floor Plote AT Kh No-13. 18/1 And 8 G Near Cocacola Factory Najafgarh South West Delhi-110043",
@@ -15,7 +15,7 @@ export const company = {
   employees: "11 to 25 people",
   rating: "4.5/5 from 72 users",
   about:
-    "Established in 2021, Arya Display Rack is a manufacturer of supermarket display racks, shopping trolleys and retail display fixtures. Our racks are made from high-quality raw material and are appreciated for sturdy construction, perfect finish and durability, with customization available to suit your store.",
+    "Established in 2011, Arya Display Rack is a manufacturer of supermarket display racks, shopping trolleys and retail display fixtures. Our racks are made from high-quality raw material and are appreciated for sturdy construction, perfect finish and durability, with customization available to suit your store.",
   goal: "Our display systems are imaginatively designed for maximum product exposure. The goal is good product merchandising.",
   machines: [
     "CRC Turret Punch Press",
@@ -29,7 +29,7 @@ export const company = {
 export const contact = {
   name: "Arya Display Rack",
   tagline: "Manufacturer of Supermarket Display Racks & Shopping Trolleys",
-  established: 2021,
+  established: 2011,
   nature: "Manufacturer, Factory / Wholesale",
   ceo: "Sandeep Kumar",
   address: "Arya Industry Ground Floor Plote AT Kh No-13. 18/1 And 8 G Near Cocacola Factory Najafgarh South West Delhi-110043",
