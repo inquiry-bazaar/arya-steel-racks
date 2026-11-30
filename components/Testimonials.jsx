@@ -252,8 +252,11 @@ function ReviewCard({ item, index, active }) {
         </p>
       </div>
 
-      <div className="relative z-10 mt-6 flex items-center gap-4 border-t border-black/5 pt-5 -ml-4">
-        {/* avatar: offset orange shape behind a white-ringed photo */}
+<div
+  className={`relative z-10 mt-6 flex items-center gap-4 border-t border-black/5 pt-5 -ml-4 ${
+    item.image ? "sm:pr-[44%]" : ""
+  }`}
+>
         <div className="relative shrink-0">
           <span className="absolute -bottom-1.5 -right-1.5 h-14 w-14 rounded-full bg-brand/30" />
           {item.avatar ? (
@@ -269,12 +272,12 @@ function ReviewCard({ item, index, active }) {
             </span>
           )}
         </div>
-        <div>
-          <p className="text-base font-bold">{item.name}</p>
-          <p className="text-sm opacity-70">
-            {item.project}, {item.place}
-          </p>
-        </div>
+      <div className="min-w-0 flex-1">
+  <p className="text-base font-bold">{item.name}</p>
+  <p className="text-sm opacity-70 whitespace-normal break-words">
+    {item.project}, {item.place}
+  </p>
+</div>
       </div>
     </motion.article>
   );
