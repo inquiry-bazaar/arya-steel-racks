@@ -122,7 +122,7 @@ export default function Hero() {
             className="inline-flex max-w-full items-center gap-2 rounded-full bg-white/85 px-3.5 py-1.5 text-[12px] font-semibold shadow-sm sm:px-4 sm:py-2 sm:text-[13px]"
           >
             <span className="h-2 w-2 shrink-0 rounded-full bg-brand sm:h-2.5 sm:w-2.5" />
-            Manufacturer from New Delhi · Since 2021
+            Manufacturer from New Delhi · Since 2011
           </motion.span>
 
           <motion.h1
