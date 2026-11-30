@@ -60,7 +60,6 @@ export default function Hero() {
       id="home"
       className="relative flex min-h-[660px] flex-col overflow-hidden bg-gradient-to-br from-white via-[#eef3fb] to-[#e3ebf8] pt-[124px] sm:min-h-[720px] lg:block lg:min-h-0 lg:pt-[84px]"
     >
-      {/* ============ MOBILE / TABLET: image as full background ============ */}
       <div className="absolute inset-0 lg:hidden" aria-hidden="true">
         <MediaSlot
           src={heroSrc}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   animate,
   motion,
@@ -14,6 +14,7 @@ import { ArrowRight, Gem, Headset, Play, Settings, ShieldCheck, Users, Zap } fro
 import MediaSlot from "./MediaSlot";
 import VideoModal from "./VideoModal";
 import { features, media } from "@/data/content";
+import QuoteModal from "./QuoteModal";
 
 const icons = { gem: Gem, settings: Settings, zap: Zap, headset: Headset };
 
@@ -231,7 +232,10 @@ export default function WhyChooseUs() {
     mxRaw.set(((e.clientX - r.left) / r.width - 0.5) * 2);
     myRaw.set(((e.clientY - r.top) / r.height - 0.5) * 2);
   };
+  const [quoteOpen, setQuoteOpen] = useState(false);
 
+  const openQuote = () => setQuoteOpen(true);
+  const closeQuote = useCallback(() => setQuoteOpen(false), []);
   return (
     <MotionConfig reducedMotion="user">
       <section
@@ -280,7 +284,6 @@ export default function WhyChooseUs() {
             viewport={VIEW}
             className="relative mx-auto w-full max-w-[660px] pb-14 pr-6 pt-6 sm:pr-10"
           >
-            {/* slowly spinning dashed orbit */}
             <div className="pointer-events-none absolute -inset-[7%] hidden sm:block" aria-hidden="true">
               <div className="why-spin h-full w-full" style={{ "--dur": "80s" }}>
                 <svg viewBox="0 0 100 100" className="h-full w-full" preserveAspectRatio="none">
@@ -289,14 +292,12 @@ export default function WhyChooseUs() {
               </div>
             </div>
 
-            {/* pulsing glow: a soft gradient instead of a large blur filter */}
             <div
               className="why-glow pointer-events-none absolute left-0 top-0 h-[88%] w-[88%] opacity-60"
               style={{ background: "radial-gradient(closest-side, rgba(249,115,22,0.28), transparent)" }}
               aria-hidden="true"
             />
 
-            {/* steel-striped navy block */}
             <motion.div
               variants={fromBottomRight}
               className="absolute bottom-0 right-0 h-[78%] w-[80%] shadow-glass"
@@ -422,11 +423,14 @@ export default function WhyChooseUs() {
             </motion.div>
 
             <motion.div variants={rise} className="mt-9 flex flex-wrap items-center gap-5">
-              <a href="#contact" className="btn-orange group relative overflow-hidden">
-                <span className="absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/30 transition-transform duration-700 group-hover:translate-x-[520%]" />
-                <span className="relative">Get a Free Quote</span>
-                <ArrowRight className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </a>
+                    <button
+              type="button"
+              onClick={openQuote}
+              className="btn-orange w-full justify-center !py-3 sm:w-auto"
+            >
+              Get a Quote
+              <ArrowRight className="h-4 w-4" />
+            </button>
               <button onClick={() => setVideoOpen(true)} className="group flex items-center gap-3 text-[14px] font-bold">
                 <span className="relative flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-glass ring-1 ring-navy/5 transition-transform group-hover:scale-110">
                   <span className="absolute inset-0 rounded-full border border-brand/50 opacity-0 transition-all duration-500 group-hover:scale-150 group-hover:opacity-100" />
@@ -437,7 +441,7 @@ export default function WhyChooseUs() {
             </motion.div>
           </motion.div>
         </div>
-
+      <QuoteModal open={quoteOpen} onClose={closeQuote} />
         <VideoModal open={videoOpen} onClose={() => setVideoOpen(false)} src={media.whyVideo} />
       </section>
     </MotionConfig>

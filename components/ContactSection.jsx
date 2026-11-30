@@ -245,10 +245,10 @@ Contact: ${phone}`;
                 </div>
 
                 <div className="absolute bottom-6 right-0 z-10 flex max-w-[150px] items-start gap-2.5 text-white sm:bottom-9 sm:max-w-[210px] sm:gap-3 lg:right-10">
-                  <Clock3
+                  {/* <Clock3
                     strokeWidth={2}
                     className="mt-0.5 h-7 w-7 shrink-0 sm:mt-1 sm:h-10 sm:w-10"
-                  />
+                  /> */}
                   {/* <p className="text-[13px] font-semibold leading-[1.5] sm:text-[16px] sm:leading-[1.6]">
                     Our team is ready to discuss your project.
                   </p> */}
