@@ -6,7 +6,6 @@ import {
   ArrowRight,
   Building2,
   CheckCircle2,
-  Clock3,
   Layers3,
   Mail,
   MapPin,
@@ -135,7 +134,6 @@ Contact: ${phone}`;
   };
 
   return (
-    // MotionConfig: skips the entrance animations for people who prefer reduced motion
     <MotionConfig reducedMotion="user">
       <section
         id="contact"
@@ -144,10 +142,8 @@ Contact: ${phone}`;
         <div className="mx-auto max-w-[1600px]">
           <div className="relative grid overflow-hidden bg-white shadow-[0_20px_70px_rgba(15,42,92,0.10)] lg:min-h-[760px] lg:grid-cols-[43%_57%]">
 
-            {/* ===================== LEFT CONTACT PANEL ===================== */}
             <div className="relative isolate flex flex-col overflow-hidden bg-[#063B80] px-5 pt-9 text-white sm:px-10 sm:pt-12 lg:min-h-[760px] lg:px-10 lg:pb-12 lg:pt-12 xl:px-12">
 
-              {/* Geometric background */}
               <div className="absolute inset-0 -z-10 overflow-hidden">
                 <div className="absolute -left-32 -top-40 h-[420px] w-[420px] rotate-45 bg-[#0755A8]/70" />
                 <div className="absolute -right-32 top-20 h-[360px] w-[360px] rotate-45 bg-[#0053A8]/70" />
@@ -280,7 +276,6 @@ Contact: ${phone}`;
               </div>
             </div>
 
-            {/* ===================== RIGHT FORM PANEL ===================== */}
             <div className="relative overflow-hidden bg-white px-5 py-10 sm:px-10 sm:py-12 lg:px-12 lg:pl-16 xl:px-16 xl:pl-20">
 
               {/* Decorative background */}
