@@ -26,8 +26,6 @@ export default function Areas() {
             </div>
           ))}
         </div>
-
-        <p className="text-sm text-slate-500">[Edit the sectors and markets to match the areas you actually serve.]</p>
       </div>
     </section>
   );

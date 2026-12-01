@@ -8,14 +8,14 @@ const types = [
   {
     title: "Apparel & Footwear Boutiques",
     text: "High-street boutiques want a clean, open look: wall channel systems with hanging rails, wood-finish shelves and slanted shoe displays.",
-    usually: "[8–14] wall bays · [2] islands · cash counter",
+    usually: "8–14 wall bays · 2 islands · cash counter",
     icon: "M3 12V3h9l9 9-9 9zM7.5 7.5h.01",
   },
   {
-    title: "Electronics & Mobile Stores",
-    text: "Accessories on slatwall hooks, phones on demo tables and high-value stock in lockable glass counters, all wired for charging points.",
-    usually: "slatwall panels · demo tables · glass counters",
-    icon: "M8 3h8a1 1 0 011 1v16a1 1 0 01-1 1H8a1 1 0 01-1-1V4a1 1 0 011-1zM11 18h2",
+    title: "Supermarkets & Grocery Stores",
+    text: "Double sided gondolas for the aisles, wall racks along the sides, end caps for offers and a checkout counter near the exit.",
+    usually: "gondola racks · wall racks · checkout counters",
+    icon: "M3 4h2l2.5 11h10L20 7H6M9 20h.01M17 20h.01",
   },
   {
     title: "Beauty, Wellness & Pharmacy",

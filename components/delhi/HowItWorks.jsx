@@ -1,7 +1,7 @@
 const steps = [
   ["Day 1", "You call or WhatsApp", "Share your market, shop size and what you sell. We book a site visit."],
-  ["Day [2]", "Free site visit", "We measure the shop, check doors and stairs, and note how your stock is displayed today."],
-  ["Day [3]", "Layout and fixed quote", "A drawing of every display and aisle, with sizes, steel thickness, finishes and the final price."],
+  ["Day 2", "Free site visit", "We measure the shop, check doors and stairs, and note how your stock is displayed today."],
+  ["Day 3", "Layout and fixed quote", "A drawing of every display and aisle, with sizes, steel thickness, finishes and the final price."],
   ["In 7–10 days", "Delivered and fitted", "Our fitters install, level and set every shelf, rail and hook. You display stock the same day."],
 ];
 

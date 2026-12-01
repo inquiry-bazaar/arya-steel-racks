@@ -1,8 +1,8 @@
 const stats = [
-  ["[X]+", "Noida shops fitted"],
-  ["[X]", "New shops opened on time"],
-  ["₹[X]", "Display packages starting from"],
-  ["[X]-year", "Warranty on structure"],
+  ["2011", "Manufacturing since"],
+  ["4.5/5", "Rating from 72 users"],
+  ["₹52,000", "Display packages starting from"],
+  ["1-year", "Warranty on structure"],
 ];
 
 export default function TrustStats() {

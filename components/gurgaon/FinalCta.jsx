@@ -15,15 +15,15 @@ export default function FinalCta() {
               Opening a Store or Rolling Out Brand Displays in Gurugram?
             </h2>
             <p className="text-[17px] text-slate-600">
-              Book a free site visit in any sector. You'll get a display layout and a fixed quote within [24 hours], and
+              Book a free site visit in any sector. You'll get a display layout and a fixed quote within 24 hours, and
               pay nothing until you approve it.
             </p>
             <div className="flex flex-wrap gap-3">
               <a href="#ggn-quote" className="inline-flex min-h-[50px] items-center rounded-lg bg-brand px-6 text-[15px] font-bold text-navy transition hover:bg-orange-600 hover:text-white">
                 Book Free Site Visit
               </a>
-              <a href="tel:+91XXXXXXXXXX" className="inline-flex min-h-[50px] items-center rounded-lg border-2 border-navy px-6 text-[15px] font-bold text-navy transition hover:bg-navy hover:text-white">
-                Call +91 [number]
+              <a href="tel:+918587901795" className="inline-flex min-h-[50px] items-center rounded-lg border-2 border-navy px-6 text-[15px] font-bold text-navy transition hover:bg-navy hover:text-white">
+                Call +91 8587901795
               </a>
             </div>
           </div>
@@ -32,9 +32,9 @@ export default function FinalCta() {
             <h3 className="text-xl font-bold text-navy">Arya Insulation Private Limited</h3>
             <dl className="grid gap-3 text-[15px] sm:grid-cols-[100px_1fr]">
               {[
-                ["Address", "[Factory or Gurugram office address with PIN]"],
-                ["Phone", "+91 [number]"],
-                ["Email", "[email]"],
+                ["Address", "Ground Floor, Plot AT Kh No-13, 18/1 and 8 G, near Cocacola Factory, Najafgarh, South West Delhi-110043"],
+                ["Phone", "+91 8587901795"],
+                ["Email", "aryaindustry36@gmail.com"],
               ].map(([dt, dd]) => (
                 <div key={dt} className="contents">
                   <dt className="font-semibold text-slate-500">{dt}</dt>
@@ -42,10 +42,12 @@ export default function FinalCta() {
                 </div>
               ))}
             </dl>
-            {/* Replace with a Google Map <iframe> */}
-            <div className="grid min-h-[160px] flex-1 place-items-center rounded-xl bg-slate-100 text-sm font-semibold text-slate-400">
-              Google Map embed
-            </div>
+            <iframe
+              title="Map to Arya Insulation, Najafgarh"
+              loading="lazy"
+              src="https://www.google.com/maps?q=Arya+Industry+Near+Cocacola+Factory+Najafgarh+Delhi+110043&output=embed"
+              className="min-h-[200px] w-full flex-1 rounded-xl border border-slate-200"
+            />
           </div>
         </div>
 

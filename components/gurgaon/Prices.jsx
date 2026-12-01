@@ -1,17 +1,17 @@
 const budgets = [
-  ["Boutique", "300–600 sq ft", "[8–12] wall channel bays, [1–2] islands, counter", "₹[X]–₹[Y]"],
-  ["Mall / brand store", "800–1,500 sq ft", "Premium-finish wall systems, island tables, LED shelves", "₹[X]–₹[Y]"],
-  ["Brand display stands", "Batches of [50]+", "Floor-standing or counter-top units in your brand colours", "₹[X] per unit"],
+  ["Boutique", "300–600 sq ft", "8–12 wall channel bays, 1–2 islands, counter", "₹80,000–₹1,20,000"],
+  ["Mall / brand store", "800–1,500 sq ft", "Premium-finish wall systems, island tables, LED shelves", "₹2,00,000–₹4,50,000"],
+  ["Brand display stands", "Batches of 50+", "Floor-standing or counter-top units in your brand colours", "₹8,500 per unit"],
   ["Large-format store", "1,500+ sq ft", "Full layout with wall bays, gondolas, islands and checkouts", "Quote after site visit"],
 ];
 
 const rows = [
-  ["Wall display rack", "7 ft × 3 ft, 5 shelves"],
-  ["Wall channel bay with hanging rail", "7 ft × 4 ft"],
-  ["Island display table", "4 ft × 3 ft, two tiers"],
-  ["Branded floor-standing unit", "5 ft × 2 ft, with header board"],
-  ["Wood-laminate shelf upgrade", "Per shelf"],
-  ["LED shelf light", "Per shelf, with wiring"],
+  ["Wall display rack", "7 ft × 3 ft, 5 shelves", "₹7,500"],
+  ["Wall channel bay with hanging rail", "7 ft × 4 ft", "₹8,000"],
+  ["Island display table", "4 ft × 3 ft, two tiers", "₹7,000"],
+  ["Branded floor-standing unit", "5 ft × 2 ft, with header board", "₹8,500"],
+  ["Wood-laminate shelf upgrade", "Per shelf", "₹650"],
+  ["LED shelf light", "Per shelf, with wiring", "₹450"],
 ];
 
 export default function Prices() {
@@ -24,8 +24,8 @@ export default function Prices() {
             Retail Display Rack Price in Gurugram
           </h2>
           <p className="text-[17px] text-slate-600">
-            Typical budgets for the stores and displays we make most in Gurugram, [including / excluding] GST, with
-            delivery and installation [included].
+            Typical budgets for the stores and displays we make most in Gurugram, including GST, with
+            delivery and installation included.
           </p>
         </div>
 
@@ -50,11 +50,11 @@ export default function Prices() {
               </tr>
             </thead>
             <tbody className="text-slate-700">
-              {rows.map(([item, detail]) => (
+              {rows.map(([item, detail, price]) => (
                 <tr key={item} className="border-t border-slate-200">
                   <td className="px-5 py-3.5 font-semibold text-navy">{item}</td>
                   <td className="px-5 py-3.5">{detail}</td>
-                  <td className="px-5 py-3.5 font-bold text-navy">₹[X]</td>
+                  <td className="px-5 py-3.5 font-bold text-navy">{price}</td>
                 </tr>
               ))}
             </tbody>

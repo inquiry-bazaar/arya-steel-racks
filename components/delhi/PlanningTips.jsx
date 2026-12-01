@@ -1,8 +1,8 @@
 const tips = [
   ["Long, narrow market shops", "Many Delhi shops are deep but narrow. Tall wall displays on both sides, with one low island down the middle, keep the whole shop visible from the road."],
   ["Basement and first-floor showrooms", "Our display racks arrive as knock-down packs that pass through narrow stairs and doors, and are assembled inside your shop."],
-  ["Festive and wedding season", "Delhi markets do much of their year's business between Dussehra and the wedding season. Order new displays about [6] weeks ahead so they're up before the rush."],
-  ["Fitting around market hours", "Goods vehicles face entry-time limits in many parts of Delhi, so we schedule delivery and fitting around your market's timings, [section by section if the shop stays open]."],
+  ["Festive and wedding season", "Delhi markets do much of their year's business between Dussehra and the wedding season. Order new displays about 6 weeks ahead so they're up before the rush."],
+  ["Fitting around market hours", "Goods vehicles face entry-time limits in many parts of Delhi, so we schedule delivery and fitting around your market's timings, section by section if the shop stays open."],
 ];
 
 export default function PlanningTips() {

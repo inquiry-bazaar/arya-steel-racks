@@ -1,24 +1,28 @@
 const packages = [
   {
     name: "Garment Boutique Pack",
+    price: "₹92,000",
     size: "For 200–400 sq ft apparel shops",
-    items: ["[6] wall channel bays with hanging rails and shelves", "[2] round garment racks", "[1] centre display table", "[1] billing counter with display front", "Delivery and fitting"],
+    items: ["6 wall channel bays with hanging rails and shelves", "2 round garment racks", "1 centre display table", "1 billing counter with display front", "Delivery and fitting"],
     popular: true,
   },
   {
-    name: "Mobile & Electronics Pack",
-    size: "For 150–300 sq ft accessory shops",
-    items: ["[3] slatwall panels with [80] hooks", "[1] glass-top display counter", "[1] accessory spinner stand", "Price label strips", "Delivery and fitting"],
+    name: "Pharmacy & Medical Store Pack",
+    price: "₹52,000",
+    size: "For 150–300 sq ft medical stores",
+    items: ["4 pharmacy wall racks", "1 pharmacy gondola rack", "1 medical counter", "Price label strips", "Delivery and fitting"],
   },
   {
     name: "Cosmetics & Gift Pack",
+    price: "₹54,000",
     size: "For 150–300 sq ft beauty and gift shops",
-    items: ["[4] wall display units with glass shelves", "[1] island display unit", "[1] counter with front display", "[LED shelf lights, optional]", "Delivery and fitting"],
+    items: ["4 wall display units with glass shelves", "1 island display unit", "1 counter with front display", "LED shelf lights, optional", "Delivery and fitting"],
   },
   {
     name: "Grocery & Kirana Pack",
+    price: "₹68,000",
     size: "For 200–400 sq ft society stores",
-    items: ["[6] wall display racks, 6 ft", "[1] double sided gondola", "[1] chips stand", "Price strips on every shelf", "Delivery and fitting"],
+    items: ["6 wall display racks, 6 ft", "1 double sided gondola", "1 chips stand", "Price strips on every shelf", "Delivery and fitting"],
   },
 ];
 
@@ -43,7 +47,7 @@ export default function Packages() {
               )}
               <h3 className="text-xl font-extrabold text-navy">{pack.name}</h3>
               <p className="text-sm text-gray-600">{pack.size}</p>
-              <p className="text-[28px] font-extrabold text-navy">₹[X]</p>
+              <p className="text-[28px] font-extrabold text-navy">{pack.price}</p>
               <ul className="flex-1 list-disc space-y-1 pl-5 text-[14.5px] text-gray-600 marker:text-brand">
                 {pack.items.map((item) => <li key={item}>{item}</li>)}
               </ul>
@@ -51,7 +55,7 @@ export default function Packages() {
             </article>
           ))}
         </div>
-        <p className="mt-5 text-[13.5px] text-gray-600">Prices [include / exclude] GST. Add or remove items from any package.</p>
+        {/* <p className="mt-5 text-[13.5px] text-gray-600">Prices include GST. Add or remove items from any package.</p> */}
       </div>
     </section>
   );

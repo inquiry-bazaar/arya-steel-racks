@@ -1,8 +1,8 @@
 const items = [
-  ["[X]+", "Gurugram stores fitted"],
-  ["[X]", "Mall and brand stores"],
-  ["[X] days", "Approval to installed"],
-  ["[X]-year", "Warranty on structure"],
+  ["2011", "Manufacturing since"],
+  ["4.5/5", "Rating from 72 users"],
+  ["7–10 days", "Typical delivery"],
+  ["1-year", "Warranty on structure"],
 ];
 
 export default function TrustStrip() {

@@ -5,7 +5,7 @@ export default function ContactCta() {
         <div className="flex flex-col gap-4">
           <h2 className="text-[clamp(28px,3vw,40px)] font-extrabold leading-tight text-navy">Opening or Upgrading a Shop in Delhi?</h2>
           <p className="text-[17px] text-gray-600">
-            Book a free site visit today. You&apos;ll have a display layout and a fixed quote within [24 hours], and
+            Book a free site visit today. You&apos;ll have a display layout and a fixed quote within 24 hours, and
             nothing to pay until you approve it.
           </p>
           <div className="flex flex-wrap gap-3">

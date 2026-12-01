@@ -1,9 +1,9 @@
 const steps = [
   ["30 days before", "Site visit and layout", "Plan displays before electrical work, so sockets and spotlights fall where the displays need them."],
   ["25 days before", "Approve finishes and colours", "Confirm the package, rack colours, shelf finishes and add-ons. Production starts here."],
-  ["[10] days before", "Delivery and fitting", "Our fitters install and level every display once painting and flooring are done."],
+  ["10 days before", "Delivery and fitting", "Our fitters install and level every display once painting and flooring are done."],
   ["7 days before", "Stock and visual merchandising", "Load stock, fix price tags and set up the window display, with a week in hand for changes."],
-  ["Opening day", "Doors open on time", "Handover delayed? We store your finished racks for up to [X] days at no charge."],
+  ["Opening day", "Doors open on time", "Handover delayed? We store your finished racks for up to 30 days at no charge."],
 ];
 
 export default function OpeningChecklist() {

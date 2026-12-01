@@ -11,13 +11,9 @@ export default function Reviews() {
       <div className="section-pad grid gap-7 py-12 sm:py-[72px] lg:grid-cols-[1fr_2fr]">
         <div className="flex flex-col justify-center gap-3">
           <h2 className="text-[clamp(28px,3vw,40px)] font-extrabold leading-tight text-navy">What Our Customers Say</h2>
-          <p className="text-4xl font-extrabold text-navy">[4.X]</p>
-          <p className="text-sm text-gray-600">From [X] Google reviews</p>
-          <a href="#" className="text-[15px] font-semibold text-brand">Read all reviews on Google →</a>
-          <div className="flex aspect-video flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-gray-300 px-4 text-center text-sm text-gray-600">
-            <span aria-hidden="true" className="text-3xl text-brand">▶</span>
-            [60-second video: a Delhi shop owner on their new displays]
-          </div>
+          <p className="text-4xl font-extrabold text-navy">4.5/5</p>
+          <p className="text-sm text-gray-600">From 72 users</p>
+          <a href="https://www.aryadisplayrack.com/" target="_blank" rel="noopener noreferrer" className="text-[15px] font-semibold text-brand">Visit our company website →</a>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           {reviews.map(([quote, author]) => (

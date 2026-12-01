@@ -2,7 +2,7 @@ const rows = [
   ["Shirts, kurtis and dresses", "Wall channel system with hanging rails", "Full outfits hang at eye level, and rails swap for shelves when the season changes"],
   ["Folded jeans and t-shirts", "Wall shelving + centre display table", "Stacks by size stay neat and easy to browse"],
   ["Shoes and bags", "Slanted shoe shelves on wall panels", "Angled shelves turn each pair towards the customer"],
-  ["Mobile accessories", "Slatwall or pegboard with hooks", "Hundreds of small items on hooks, easy to rearrange"],
+  ["Medicines and health products", "Medical store wall rack with adjustable shelves", "Closely spaced shelves keep many small packs sorted and easy to reach"],
   ["Cosmetics and perfumes", "Glass-shelf display unit with lights", "Lit glass shelves make small premium products stand out"],
   ["Gifts, toys and stationery", "Island display unit or tiered stand", "Customers see and pick up products from every side"],
   ["Packaged groceries", "Wall rack + double sided gondola", "Adjustable shelves fit boxes of every height"],

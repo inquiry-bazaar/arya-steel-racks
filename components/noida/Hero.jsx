@@ -2,12 +2,12 @@ const points = [
   "Ready display packages at one fixed price",
   "Fitted before your opening date",
   "Free site visit across Noida & Greater Noida",
-  "[X-year] warranty and GST invoice",
+  "1-year warranty and GST invoice",
 ];
 
 const shopTypes = [
-  "Garment / boutique", "Mobile & electronics shop", "Cosmetics & gift shop",
-  "Footwear store", "Pharmacy", "Grocery / kirana store", "Other retail shop",
+  "Garment / boutique", "Cosmetics & gift shop",
+  "Footwear store", "Pharmacy / medical store", "Grocery / kirana store", "Other retail shop",
 ];
 
 const fields = [
@@ -29,13 +29,13 @@ export default function Hero() {
             Retail Display Rack Manufacturer in Noida
           </h1>
           <p className="text-[19px] text-gray-600">
-            Fixed-price retail display rack packages for garment, mobile, cosmetic and grocery shops, fitted before
+            Fixed-price retail display rack packages for garment, pharmacy, cosmetic and grocery shops, fitted before
             your opening day.
           </p>
           <p className="text-[14.5px] text-gray-600">
             New shops open every month in Sector 18, Noida Extension&apos;s societies and the markets along the
             Noida–Greater Noida Expressway. Arya Insulation designs, makes and fits retail display racks that show your
-            products well and are ready on time, with a free site visit and a fixed quote within [24 hours].
+            products well and are ready on time, with a free site visit and a fixed quote within 24 hours.
           </p>
           <ul className="grid w-full gap-x-5 gap-y-3 text-[15.5px] sm:grid-cols-2">
             {points.map((point) => (
@@ -47,7 +47,7 @@ export default function Hero() {
           </ul>
           <p className="text-[14.5px] text-gray-600">
             <span aria-hidden="true" className="text-brand">★ </span>
-            [4.X] from [X] Google reviews · [X]+ Noida shops fitted
+            Rated 4.5/5 from 72 users · Manufacturing since 2011
           </p>
         </div>
 

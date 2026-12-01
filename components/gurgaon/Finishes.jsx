@@ -24,7 +24,7 @@ export default function Finishes() {
             glare under bright shop lighting.
           </p>
           <a
-            href="https://wa.me/91XXXXXXXXXX?text=Please%20share%20display%20finish%20options%20for%20my%20Gurugram%20store"
+            href="https://wa.me/918587901795?text=Please%20share%20display%20finish%20options%20for%20my%20Gurugram%20store"
             className="mt-1 inline-flex min-h-[48px] w-fit items-center rounded-lg bg-navy px-5 text-[15px] font-bold text-white transition hover:bg-brand hover:text-navy"
           >
             See Finish Samples on WhatsApp

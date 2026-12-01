@@ -2,11 +2,11 @@ const points = [
   "Free site visit and display layout in Delhi",
   "Steel thickness written on the quote",
   "Fitted by our own team, not contractors",
-  "[X-year] warranty and GST invoice",
+  "1-year warranty and GST invoice",
 ];
 
 const shopTypes = [
-  "Garment / saree showroom", "Footwear store", "Mobile & electronics shop",
+  "Garment / saree showroom", "Footwear store", "Pharmacy / medical store",
   "Cosmetics / gift shop", "Grocery / supermarket", "Other retail shop",
 ];
 
@@ -27,7 +27,7 @@ export default function HeroLeadForm() {
             Retail Display Rack Manufacturer in Delhi
           </h1>
           <p className="text-[19px] text-gray-600">
-            Get a free display layout for your Delhi shop within [24 hours], then retail display racks delivered and
+            Get a free display layout for your Delhi shop within 24 hours, then retail display racks delivered and
             fitted in about 7–10 days.
           </p>
           <p className="text-[14.5px] text-gray-600">
@@ -45,7 +45,7 @@ export default function HeroLeadForm() {
           </ul>
           <p className="text-[14.5px] text-gray-600">
             <span className="mr-2 text-lg text-brand" role="img" aria-label="Star rating">★★★★★</span>
-            [4.X] from [X] Google reviews · [X]+ Delhi shops fitted
+            Rated 4.5/5 from 72 users · Manufacturing since 2011
           </p>
         </div>
 

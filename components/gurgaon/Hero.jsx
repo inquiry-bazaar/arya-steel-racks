@@ -5,8 +5,8 @@ import { useState } from "react";
 const points = [
   "Free site visit and store layout",
   "Matte black, white or wood-finish displays",
-  "[Night or early-morning] fitting for mall stores",
-  "[X-year] warranty and GST invoice",
+  "Night or early-morning fitting for mall stores",
+  "1-year warranty and GST invoice",
 ];
 
 const field =
@@ -59,7 +59,7 @@ export default function Hero() {
           <p className="max-w-2xl text-base text-slate-600">
             From Galleria Market and the malls along MG Road to the new high streets on Golf Course Extension Road
             and Dwarka Expressway, Arya Insulation plans, makes and installs retail display racks for Gurugram
-            stores. Book a free site visit and get a layout with a fixed quote within [24 hours].
+            stores. Book a free site visit and get a layout with a fixed quote within 24 hours.
           </p>
 
           <ul className="grid gap-x-5 gap-y-2.5 text-[15.5px] text-slate-700 sm:grid-cols-2">
@@ -73,7 +73,7 @@ export default function Hero() {
             ))}
           </ul>
 
-          <span className="text-sm text-slate-500">[4.X★] from [X] Google reviews · [X]+ Gurugram stores fitted</span>
+          <span className="text-sm text-slate-500">Rated 4.5/5 from 72 users · Manufacturing since 2011</span>
         </div>
 
         {/* Right: quote form */}
@@ -112,7 +112,7 @@ export default function Hero() {
               <select name="type" className={field}>
                 <option>Mall or brand store fit-out</option>
                 <option>Apparel / footwear boutique</option>
-                <option>Electronics &amp; mobile store</option>
+                <option>Supermarket or grocery store</option>
                 <option>Beauty, wellness or pharmacy store</option>
                 <option>Society convenience store</option>
                 <option>Branded display stands in bulk</option>
@@ -133,7 +133,7 @@ export default function Hero() {
               {status === "idle" && <span className="text-slate-500">No charge for the site visit · We never share your number</span>}
             </p>
 
-            <a href="https://wa.me/91XXXXXXXXXX" className="text-center text-[14.5px] font-semibold text-navy hover:text-orange-700">
+            <a href="https://wa.me/918587901795" className="text-center text-[14.5px] font-semibold text-navy hover:text-orange-700">
               Prefer WhatsApp? Chat with us →
             </a>
           </form>

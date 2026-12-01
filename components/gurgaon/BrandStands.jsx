@@ -1,8 +1,8 @@
 const points = [
   "Floor-standing units (FSUs), counter-top and end-cap displays",
   "Powder coated in your brand colours, with printed header boards",
-  "One approved sample first, then batches of [50–500] units",
-  "Flat-packed and labelled for dispatch to your distributors [across North India]",
+  "One approved sample first, then batches of 50–500 units",
+  "Flat-packed and labelled for dispatch to your distributors across North India",
 ];
 
 export default function BrandStands() {
@@ -64,7 +64,7 @@ export default function BrandStands() {
             </div>
           </div>
           <figcaption className="mt-3 text-sm text-slate-500">
-            Sample brand displays: a floor-standing unit with header board and a counter-top unit
+            Illustration of brand displays: a floor-standing unit with header board and a counter-top unit
           </figcaption>
         </figure>
       </div>

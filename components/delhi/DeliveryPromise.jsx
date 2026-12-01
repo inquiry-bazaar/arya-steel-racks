@@ -1,7 +1,7 @@
 const promises = [
-  ["Installation date in writing", "[If we're late, ₹X off for every day of delay.]"],
-  ["Free re-arrangement visit", "We come back within [30] days to re-set shelves, rails and hooks once your stock is in."],
-  ["[X-year] warranty", "On the steel structure and against peeling of the powder coat."],
+  ["Installation date in writing", "If we're late, ₹200 off for every day of delay."],
+  ["Free re-arrangement visit", "We come back within 30 days to re-set shelves, rails and hooks once your stock is in."],
+  ["1-year warranty", "On the steel structure and against peeling of the powder coat."],
   ["GST invoice", "On every order, so you can claim input tax credit where eligible."],
 ];
 
