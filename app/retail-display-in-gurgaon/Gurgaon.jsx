@@ -28,10 +28,11 @@ export default function Gurgaon() {
          { label: "Retail Display In Gurgaon",  href: "/retail-display-in-gurgaon"},     
        ]}
      />
+     <Products/>
       <Hero />
       <TrustStrip />
       <StoreTypes />
-       <Products/>
+       
       <Finishes />
       <BrandStands />
       <Prices />

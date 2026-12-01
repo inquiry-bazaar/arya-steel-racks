@@ -28,13 +28,14 @@ export default function Delhi() {
          { label: "Retail Display In Noida",  href: "/retail-display-in-noida"},     
        ]}
      />
+     <Products/>
       <Hero />
       <TrustStats />
       <Packages />
       <OpeningChecklist />
       <BuyingGuide/>
       <Areas />
-       <Products/>
+       
       <PlanningTips />
       <Projects />
       <Reviews />

@@ -17,8 +17,6 @@ const LEFT_ART = "/hero-left.jpg";
 const SLANT = "polygon(33% 0, 100% 0, 100% 100%, 0 100%)";
 const SWOOSH = "polygon(40.5% 0, 27% 0, 0 92%, 0 103%)";
 
-// Cards (first = top, second = bottom).
-// Below lg they sit in a row at the bottom of the banner; on lg they float.
 const CARD_POSITIONS = [
   "lg:absolute lg:right-10 lg:top-[24%]",
   "lg:absolute lg:bottom-[18%] lg:right-10",
