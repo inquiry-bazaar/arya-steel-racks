@@ -1,4 +1,4 @@
-import BgHeader from '@/components/BgHeader'
+import CityHeader from '@/components/CityHeader'
 import Areas from '@/components/delhi/Areas'
 import ContactCta from '@/components/delhi/ContactCta'
 import DeliveryPromise from '@/components/delhi/DeliveryPromise'
@@ -7,8 +7,8 @@ import HeroLeadForm from '@/components/delhi/HeroLeadForm'
 import HowItWorks from '@/components/delhi/HowItWorks'
 import NearbyCities from '@/components/delhi/NearbyCities'
 import PlanningTips from '@/components/delhi/PlanningTips'
-import PopularRacks from '@/components/delhi/PopularRacks'
 import PriceList from '@/components/delhi/PriceList'
+import Products from '@/components/delhi/Products'
 import Projects from '@/components/delhi/Projects'
 import Reviews from '@/components/delhi/Reviews'
 import Stats from '@/components/delhi/Stats'
@@ -18,7 +18,7 @@ import React from 'react'
 export default function Delhi() {
   return (
     <>
-   <BgHeader
+   <CityHeader
        title="Retail Display In Delhi"
        eyebrow=""
        accent="#f97316"
@@ -33,7 +33,8 @@ export default function Delhi() {
     <Stats/>
     <WhyShopOwnersSwitch/>
      <Areas/>
-     <PopularRacks/>
+     <Products/>
+     {/* <PopularRacks/> */}
      <PriceList/>
      <DeliveryPromise/>
      <HowItWorks/>

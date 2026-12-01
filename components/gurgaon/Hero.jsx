@@ -84,7 +84,7 @@ export default function Hero() {
           >
             <div>
               <h2 className="text-[22px] font-extrabold text-navy">Plan My Gurugram Store</h2>
-              <p className="mt-1 text-sm text-slate-600">Free layout and fixed quote. We call back within [2 hours].</p>
+              <p className="mt-1 text-sm text-slate-600">Free layout and fixed quote. We call back within 24 hours.</p>
             </div>
 
             <label className="flex flex-col gap-1.5 text-sm font-semibold text-slate-800">

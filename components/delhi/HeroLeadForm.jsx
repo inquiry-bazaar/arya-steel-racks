@@ -51,7 +51,7 @@ export default function HeroLeadForm() {
 
         <form className="flex flex-col gap-3.5 rounded-2xl border border-t-4 border-gray-200 border-t-brand bg-white p-6 shadow-xl">
           <h2 className="text-[22px] font-extrabold text-navy">Get Your Free Display Layout</h2>
-          <span className="text-sm text-gray-600">Takes 30 seconds. We call back within [2 hours].</span>
+          <span className="text-sm text-gray-600">Takes 30 seconds. We call back within 24 hours.</span>
           {fields.map(([id, label, type]) => (
             <label key={id} htmlFor={id} className="flex flex-col gap-1.5 text-sm font-semibold">
               {label}

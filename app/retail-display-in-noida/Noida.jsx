@@ -1,4 +1,4 @@
-import BgHeader from '@/components/BgHeader'
+import CityHeader from '@/components/CityHeader'
 import Areas from '@/components/noida/Areas'
 import BuyingGuide from '@/components/noida/BuyingGuide'
 import ContactCta from '@/components/noida/ContactCta'
@@ -8,6 +8,7 @@ import NearbyCities from '@/components/noida/NearbyCities'
 import OpeningChecklist from '@/components/noida/OpeningChecklist'
 import Packages from '@/components/noida/Packages'
 import PlanningTips from '@/components/noida/PlanningTips'
+import Products from '@/components/noida/Products'
 import Projects from '@/components/noida/Projects'
 import Reviews from '@/components/noida/Reviews'
 import TrustStats from '@/components/noida/TrustStats'
@@ -16,7 +17,7 @@ import React from 'react'
 export default function Delhi() {
   return (
     <>
-   <BgHeader
+   <CityHeader
        title="Retail Display In Noida"
        eyebrow=""
        accent="#f97316"
@@ -33,6 +34,7 @@ export default function Delhi() {
       <OpeningChecklist />
       <BuyingGuide/>
       <Areas />
+       <Products/>
       <PlanningTips />
       <Projects />
       <Reviews />
