@@ -14,7 +14,7 @@ export default function ProductCatalog() {
           Shop by <span className="text-brand">Category</span>
         </h2>
 
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-5 lg:grid-cols-3 xl:grid-cols-5">
           {categoryList.map((c) => {
             const items = catalogue.filter((p) => p.category === c.name);
 
@@ -22,7 +22,7 @@ export default function ProductCatalog() {
               <Link
                 key={c.slug}
                 href={`/${c.slug}`}
-                className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-slate-200 shadow-sm transition hover:shadow-xl"
+                className="group relative block aspect-[4/5] overflow-hidden rounded-xl bg-slate-200 shadow-sm transition hover:shadow-xl max-sm:last:odd:col-span-2 max-sm:last:odd:aspect-[8/5] sm:rounded-2xl"
               >
                 <MediaSlot
                   src={c.image || items[0]?.image}
@@ -31,15 +31,17 @@ export default function ProductCatalog() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
 
-                <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-navy shadow-sm">
+                <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-semibold text-navy shadow-sm sm:left-3 sm:top-3 sm:px-3 sm:py-1 sm:text-xs">
                   {items.length} products
                 </span>
 
-                <div className="absolute inset-x-0 bottom-0 p-4">
-                  <h3 className="text-base font-bold leading-snug text-white">{c.name}</h3>
-                  <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-white/90">
-                    Explore category
-                    <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" />
+                <div className="absolute inset-x-0 bottom-0 p-2.5 sm:p-4">
+                  <h3 className="break-words text-sm font-bold leading-snug text-white sm:text-base">
+                    {c.name}
+                  </h3>
+                  <span className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-white/90 sm:mt-2 sm:gap-1.5 sm:text-xs">
+                    Explore<span className="max-[359px]:hidden"> category</span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0 transition group-hover:translate-x-1" />
                   </span>
                 </div>
               </Link>
@@ -47,7 +49,7 @@ export default function ProductCatalog() {
           })}
         </div>
 
-        <div className="mt-10 flex justify-center">
+        <div className="mt-8 flex justify-center sm:mt-10">
           <Link href="/products" className="btn-orange !py-3">
             Browse all {catalogue.length} products
             <ArrowRight className="h-4 w-4" />
