@@ -1,12 +1,17 @@
+const PLACE_QUERY =
+  "Arya Industry Supermarket Rack, Slotted Angle Rack and Shopping Trolley Manufacturer, Nangli Sakrawati, New Delhi 110043"
+
 export default function Map({
   address = "Arya Industry Ground Floor Plot AT Kh No-13. 18/1 And 8 G Near Cocacola Factory Najafgarh South West Delhi-110043",
   title = "Arya Industry location",
   zoom = 15,
   height = 450,
 }) {
-  const src = `https://www.google.com/maps/embed?pb=!1m13!1m8!1m3!1d112073.81938414769!2d76.995915!3d28.620564!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjjCsDM3JzE2LjIiTiA3NsKwNTknNDQuOCJF!5e0!3m2!1sen!2sus!4v1795436313387!5m2!1sen!2sus`
-  const viewUrl = `https://www.google.com/maps/search/?api=1&query=28.620564%2C76.995915`
-  const directions = `https://www.google.com/maps/search/?api=1&query=28.620564%2C76.995915`
+  const query = encodeURIComponent(PLACE_QUERY)
+
+  const src = `https://www.google.com/maps?q=${query}&z=${zoom}&hl=en&output=embed`
+  const viewUrl = `https://www.google.com/maps/search/?api=1&query=${query}`
+  const directions = `https://www.google.com/maps/dir/?api=1&destination=${query}`
 
   return (
     <section className="mx-auto w-[90%] py-12">
