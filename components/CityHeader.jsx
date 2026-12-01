@@ -50,8 +50,8 @@ function FloatingCard({ card, index }) {
     >
       <div className="glass-card flex h-full items-center gap-2 px-3 py-2.5 motion-reduce:animate-none lg:animate-float sm:gap-3 sm:px-4 lg:px-5 lg:py-3">
         {card.icon && <span className="flex shrink-0 items-center">{card.icon}</span>}
-        <div className="min-w-0 leading-tight">
-          <p className="text-[15px] font-extrabold text-navy sm:text-[17px] lg:text-[19px]">{card.title}</p>
+        <div className="min-w-0 break-words leading-tight">
+          <p className="text-[14px] font-extrabold text-navy sm:text-[17px] lg:text-[19px]">{card.title}</p>
           {card.subtitle && (
             <p className="text-[12px] font-medium text-navy/70 sm:text-[13px] lg:text-[14px]">{card.subtitle}</p>
           )}
@@ -135,18 +135,18 @@ export default function CityHeader({
             variants={stagger}
             initial="hidden"
             animate="show"
-            className="relative z-10 w-full min-w-0 max-w-[640px] lg:max-w-[520px] xl:max-w-[600px] mt-4 ml-8"
+            className="relative z-10 w-full min-w-0 max-w-[640px] lg:ml-8 lg:mt-4 lg:max-w-[520px] xl:max-w-[600px]"
           >
             {breadcrumbs.length > 0 && (
-              <motion.nav variants={fadeUp} aria-label="Breadcrumb" className="mb-3 w-full min-w-0 sm:mb-5">
-                <ol className="flex w-full min-w-0 flex-nowrap items-center gap-1.5 text-[13px] font-medium leading-none sm:text-[15px]">
+              <motion.nav variants={fadeUp} aria-label="Breadcrumb" className="mb-2 w-full min-w-0 sm:mb-5">
+                <ol className="flex w-full min-w-0 flex-nowrap items-center gap-1 text-[13px] font-medium leading-none sm:gap-1.5 sm:text-[15px]">
                   {breadcrumbs.map((item, i) => {
                     const isLast = i === breadcrumbs.length - 1;
 
                     return (
                       <li
                         key={i}
-                        className={`flex items-center gap-1.5 whitespace-nowrap ${
+                        className={`flex items-center gap-1 whitespace-nowrap sm:gap-1.5 ${
                           i === 0 && !isLast ? "shrink-0" : "min-w-0"
                         }`}
                       >
@@ -155,14 +155,14 @@ export default function CityHeader({
                         )}
                         {isLast || !item.href ? (
                           <span
-                            className="truncate py-1 font-semibold text-navy/90"
+                            className="truncate py-2 font-semibold text-navy/90 lg:py-1"
                             aria-current={isLast ? "page" : undefined}
                             title={item.label}
                           >
                             {item.label}
                           </span>
                         ) : (
-                          <Link href={item.href} className="truncate py-1 text-navy/55 transition hover:text-brand">
+                          <Link href={item.href} className="truncate py-2 text-navy/55 transition hover:text-brand lg:py-1">
                             {item.label}
                           </Link>
                         )}
@@ -173,10 +173,10 @@ export default function CityHeader({
               </motion.nav>
             )}
 
-            {/* Title – forced single line, no wrap */}
+            {/* Title – wraps below lg, single line on desktop */}
             <motion.h1
               variants={fadeUp}
-              className="mt-2 whitespace-nowrap text-[clamp(32px,9.5vw,44px)] font-extrabold leading-[1.12] tracking-tight text-navy sm:mt-6 sm:text-[56px] sm:leading-[1.1] lg:text-[62px] xl:text-[70px]"
+              className="mt-2 text-balance break-words text-[clamp(30px,9.5vw,44px)] font-extrabold leading-[1.12] tracking-tight text-navy sm:mt-6 sm:text-[56px] sm:leading-[1.1] lg:whitespace-nowrap lg:text-[62px] xl:text-[70px]"
             >
               {before}
               {accentText && (
@@ -190,7 +190,7 @@ export default function CityHeader({
             {text && (
               <motion.p
                 variants={fadeUp}
-                className="mt-4 max-w-[500px] text-[16px] leading-relaxed text-navy/80 sm:mt-6 sm:text-[18px] lg:text-[20px]"
+                className="mt-3 max-w-[500px] text-[16px] leading-relaxed text-navy/80 sm:mt-6 sm:text-[18px] lg:text-[20px]"
               >
                 {text}
               </motion.p>
