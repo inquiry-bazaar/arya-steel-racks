@@ -1,9 +1,9 @@
 const faqs = [
-  ["What is the price of retail display racks in Delhi?", "Grocery wall racks (7 ft × 4 ft) start at ₹8,800, wall channel bays at ₹[X] and slatwall panels at ₹[X], including GST. Delivery and fitting in Delhi are [included / extra]. A small mobile shop usually needs ₹[X]–₹[Y] of displays in total."],
+  ["What is the price of retail display racks in Delhi?", "Grocery wall racks (7 ft × 4 ft) start at ₹8,800, wall channel bays at ₹8000 and slatwall panels at ₹6000, including GST. Delivery and fitting in Delhi are [included / extra]. A small mobile shop usually needs ₹[X]–₹[Y] of displays in total."],
   ["How do I choose a retail display rack manufacturer in Delhi?", "Ask for the steel thickness in writing, the shelf load rating, the finish options and the warranty, and look at shops they have already fitted in Delhi. A maker with its own factory and fitters can also give you firm delivery dates."],
   ["Do you deliver to all areas of Delhi?", "Yes. We deliver and install in Central, South, West, North and East Delhi, usually in about 7–10 days."],
   ["Can you replace my old racks without closing the shop?", "[Yes. We can fit section by section, or early in the morning and after market hours, so you keep selling while the new displays go in.]"],
-  ["Is the site visit really free? Do I pay any advance?", "Yes, the visit and layout are free anywhere in Delhi, with no obligation. If you order, we take [X]% advance and the balance [on installation]."],
+  ["Is the site visit really free? Do I pay any advance?", "Yes, the visit and layout are free anywhere in Delhi, with no obligation. If you order, we take 50% advance and the balance [on installation]."],
   ["Can I see the display racks before ordering?", "Yes. Visit our factory near Cocacola Factory, Najafgarh, or we can show you a shop we've fitted near you in Delhi."],
   ["How long does installation take?", "A [200] sq ft mobile or cosmetic shop usually takes [1] day, and a [1,000] sq ft garment showroom about [2–3] days."],
   ["Do you give a GST invoice?", "Yes, every order comes with a GST invoice. Our GSTIN is 07ECEPM6891P1ZN."],
