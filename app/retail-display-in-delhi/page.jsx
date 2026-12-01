@@ -1,10 +1,10 @@
 import React from 'react'
-import Retail from './Retail'
+import Delhi from './Delhi'
 
 export default function page() {
   return (
     <>
-    <Retail/>
+    <Delhi/>
     </>
   )
 }

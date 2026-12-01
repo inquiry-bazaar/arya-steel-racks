@@ -24,8 +24,6 @@ const field =
 
 const fieldError = "!border-red-500 focus:!ring-red-100";
 
-/* ---------- Validation helpers ---------- */
-
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
 
 const validateField = (name, value) => {

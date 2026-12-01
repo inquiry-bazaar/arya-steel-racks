@@ -1,0 +1,44 @@
+import BgHeader from '@/components/BgHeader'
+import Areas from '@/components/noida/Areas'
+import BuyingGuide from '@/components/noida/BuyingGuide'
+import ContactCta from '@/components/noida/ContactCta'
+import Faqs from '@/components/noida/Faq'
+import Hero from '@/components/noida/Hero'
+import NearbyCities from '@/components/noida/NearbyCities'
+import OpeningChecklist from '@/components/noida/OpeningChecklist'
+import Packages from '@/components/noida/Packages'
+import PlanningTips from '@/components/noida/PlanningTips'
+import Projects from '@/components/noida/Projects'
+import Reviews from '@/components/noida/Reviews'
+import TrustStats from '@/components/noida/TrustStats'
+import React from 'react'
+
+export default function Delhi() {
+  return (
+    <>
+   <BgHeader
+       title="Retail Display In Delhi"
+       eyebrow=""
+       accent="#f97316"
+       text="Know the process of our racks in Delhi."
+       backgroundImage="/products_banner.png"
+       breadcrumbs={[
+         { label: "Home", href: "/" },
+         { label: "Retail Display In Delhi",  href: "/retail-display-in-delhi"},     
+       ]}
+     />
+      <Hero />
+      <TrustStats />
+      <Packages />
+      <OpeningChecklist />
+      <BuyingGuide/>
+      <Areas />
+      <PlanningTips />
+      <Projects />
+      <Reviews />
+      <Faqs />
+      <ContactCta />
+      <NearbyCities />
+    </>
+  )
+}
