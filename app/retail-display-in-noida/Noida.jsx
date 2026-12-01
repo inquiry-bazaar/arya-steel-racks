@@ -17,14 +17,14 @@ export default function Delhi() {
   return (
     <>
    <BgHeader
-       title="Retail Display In Delhi"
+       title="Retail Display In Noida"
        eyebrow=""
        accent="#f97316"
-       text="Know the process of our racks in Delhi."
+       text="Know the process of our racks in Noida."
        backgroundImage="/products_banner.png"
        breadcrumbs={[
          { label: "Home", href: "/" },
-         { label: "Retail Display In Delhi",  href: "/retail-display-in-delhi"},     
+         { label: "Retail Display In Noida",  href: "/retail-display-in-noida"},     
        ]}
      />
       <Hero />
