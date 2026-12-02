@@ -1,4 +1,4 @@
-const cities = ["Delhi", "Ghaziabad", "Gurugram", "Faridabad"];
+const cities = ["Delhi", "Gurugram", "Noida"];
 
 export default function NearbyCities() {
   return (
@@ -9,7 +9,7 @@ export default function NearbyCities() {
           {cities.map((city) => (
             <a
               key={city}
-              href={`/retail-display-racks-${city.toLowerCase()}/`}
+              href={`/retail-display-in-${city.toLowerCase()}/`}
               className="rounded-full border border-gray-300 px-5 py-2.5 text-[15px] font-semibold text-navy hover:border-brand"
             >
               {city}

@@ -77,12 +77,12 @@ export default function CityHeader({
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative flex min-h-[560px] flex-col overflow-hidden sm:min-h-[620px] lg:block lg:min-h-0 bg-gradient-to-br from-white via-[#eef3fb] to-[#e3ebf8] pt-[84px]">
+      <section className="relative flex min-h-[560px] flex-col overflow-hidden bg-gradient-to-br from-white via-[#eef3fb] to-[#e3ebf8] pt-[84px] sm:min-h-[620px] md:min-h-[680px] lg:block lg:min-h-0">
         {/* Mobile / tablet background image */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden lg:hidden">
           <MediaSlot src={image} alt="" className="absolute inset-0 h-full w-full object-cover object-center" />
           {/* Light wash so the dark text stays readable */}
-          <div className="absolute inset-0 bg-gradient-to-b from-white/95 via-white/75 to-white/10" />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/95 via-white/75 to-white/10 md:via-white/65 md:to-transparent" />
         </div>
 
         {/* Soft light panel – now ~50% */}
@@ -133,7 +133,7 @@ export default function CityHeader({
             variants={stagger}
             initial="hidden"
             animate="show"
-            className="relative z-10 w-full min-w-0 max-w-[640px] lg:ml-8 lg:mt-4 lg:max-w-[520px] xl:max-w-[600px]"
+            className="relative z-10 w-full min-w-0 max-w-[640px] lg:ml-8 lg:mt-4 lg:max-w-[460px] xl:max-w-[600px]"
           >
             {breadcrumbs.length > 0 && (
               <motion.nav variants={fadeUp} aria-label="Breadcrumb" className="mb-2 w-full min-w-0 sm:mb-5">
@@ -171,10 +171,10 @@ export default function CityHeader({
               </motion.nav>
             )}
 
-            {/* Title – wraps below lg, single line on desktop */}
+            {/* Title – wraps below 1440px, single line on wide desktop */}
             <motion.h1
               variants={fadeUp}
-              className="mt-2 text-balance break-words text-[clamp(30px,9.5vw,44px)] font-extrabold leading-[1.12] tracking-tight text-navy sm:mt-6 sm:text-[56px] sm:leading-[1.1] lg:whitespace-nowrap lg:text-[62px] xl:text-[70px]"
+              className="mt-2 text-balance break-words text-[clamp(30px,9.5vw,44px)] font-extrabold leading-[1.12] tracking-tight text-navy sm:mt-6 sm:text-[56px] sm:leading-[1.1] md:text-[60px] lg:text-[50px] xl:text-[60px] min-[1440px]:whitespace-nowrap min-[1440px]:text-[70px]"
             >
               {before}
               {accentText && (
@@ -188,7 +188,7 @@ export default function CityHeader({
             {text && (
               <motion.p
                 variants={fadeUp}
-                className="mt-3 max-w-[500px] text-[16px] leading-relaxed text-navy/80 sm:mt-6 sm:text-[18px] lg:text-[20px]"
+                className="mt-3 max-w-[500px] text-[16px] leading-relaxed text-navy/80 sm:mt-6 sm:text-[18px] md:text-[20px] lg:max-w-[400px] lg:text-[18px] xl:max-w-[500px] xl:text-[20px]"
               >
                 {text}
               </motion.p>

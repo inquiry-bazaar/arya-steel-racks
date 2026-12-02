@@ -1,8 +1,6 @@
 const cities = [
-  ["Delhi", "/retail-display-racks-delhi/"],
-  ["Noida", "/retail-display-racks-noida/"],
-  ["Faridabad", "/retail-display-racks-faridabad/"],
-  ["Ghaziabad", "/retail-display-racks-ghaziabad/"],
+  ["Delhi", "/retail-display-in-delhi"],
+  ["Noida", "/retail-display-in-noida"],
 ];
 
 export default function FinalCta() {
