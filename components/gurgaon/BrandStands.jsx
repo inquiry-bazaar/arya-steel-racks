@@ -45,7 +45,7 @@ export default function BrandStands() {
           <div className="flex items-end justify-center gap-10 rounded-2xl border border-slate-200 bg-white px-6 pb-8 pt-10 sm:gap-16">
             {/* floor-standing unit */}
             <div className="flex w-36 flex-col items-center">
-              <div className="grid h-12 w-full place-items-center rounded-t-lg bg-brand text-xs font-extrabold tracking-widest text-navy">YOUR BRAND</div>
+              <div className="grid h-12 w-full place-items-center rounded-t-lg bg-brand text-xs font-extrabold tracking-widest text-navy">ARYA INDUSTRY</div>
               <div className="w-full space-y-4 border-x-4 border-navy px-2 pb-4 pt-4">
                 {[0, 1, 2, 3].map((i) => (
                   <div key={i} className="h-1.5 rounded bg-slate-300" />
