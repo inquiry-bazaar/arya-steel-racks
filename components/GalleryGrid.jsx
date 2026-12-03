@@ -114,10 +114,10 @@ export default function GalleryGrid() {
     <section className="bg-gradient-to-b from-white to-[#f4f7fc] py-16 max-[720px]:py-10">
       <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12">
         <header className="mx-auto mb-10 max-w-2xl text-center">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-brand">Our Gallery</span>
-          <h2 className="mt-3 text-3xl font-extrabold text-navy sm:text-4xl">Our racks and installations</h2>
-          <p className="mt-3 text-slate-500">Tap any card to see more photos.</p>
-        </header>
+  <span className="text-xl font-bold uppercase tracking-[0.2em] text-brand">Our Work</span>
+  <h2 className="mt-3 text-3xl font-extrabold text-navy sm:text-4xl">Racks built and installed by us</h2>
+  <p className="mt-3 text-slate-500">Explore our recent installations. Select any project to see more photos.</p>
+</header>
 
 <div className="columns-2 gap-3 sm:gap-4 md:columns-3 lg:columns-4 xl:columns-5">
   {items.map((g, i) => (
