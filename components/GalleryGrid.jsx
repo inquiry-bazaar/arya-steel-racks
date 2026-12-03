@@ -3,6 +3,7 @@
 import { useRef, useState } from "react"
 import { ArrowUpRight, ChevronLeft, ChevronRight, MapPin, X } from "lucide-react"
 
+// height: null = image's natural height, or a number in px (e.g. 420)
 const items = [
   {
     title: "Supermarket Aisles",
@@ -10,7 +11,7 @@ const items = [
     location: "",
     description: "Rows of white and green racks laid out across a full store floor.",
     images: ["/gallery/5_1.jpeg", "/gallery/5_2.jpeg"],
-    size: "lg:col-span-2 lg:row-span-2",
+    height: null,
   },
   {
     title: "Green Back Racks",
@@ -18,7 +19,7 @@ const items = [
     location: "",
     description: "White shelves with bright green back panels.",
     images: ["/gallery/3_1.jpeg", "/gallery/3_2.jpeg"],
-    size: "",
+    height: null,
   },
   {
     title: "Blue Gondola Racks",
@@ -26,7 +27,7 @@ const items = [
     location: "",
     description: "Blue and white racks with rounded end units.",
     images: ["/gallery/17.jpeg"],
-    size: "",
+    height: null,
   },
   {
     title: "White Wall Racks",
@@ -34,7 +35,7 @@ const items = [
     location: "",
     description: "Tall white shelving units for walls and floor display.",
     images: ["/gallery/2_1.jpeg", "/gallery/2_2.jpeg", "/gallery/2_3.jpeg"],
-    size: "lg:col-span-2",
+    height: null,
   },
   {
     title: "Display Rack",
@@ -42,7 +43,7 @@ const items = [
     location: "",
     description: "A free-standing black rack with yellow-edged shelves.",
     images: ["/gallery/1.jpeg"],
-    size: "lg:row-span-2",
+    height: null,
   },
   {
     title: "Black Gondola Racks",
@@ -50,15 +51,7 @@ const items = [
     location: "",
     description: "Black double-sided racks with rounded end units.",
     images: ["/gallery/4_1.jpeg", "/gallery/4_2.jpeg", "/gallery/11.jpeg"],
-    size: "lg:col-span-2",
-  },
-  {
-    title: "Green Store Fit-out",
-    category: "Supermarket",
-    location: "",
-    description: "Green and white racks along the walls and aisles.",
-    images: ["/gallery/6_1.jpeg", "/gallery/6_2.jpeg", "/gallery/6_3.jpeg"],
-    size: "",
+    height: null,
   },
   {
     title: "Blue Racks and Bins",
@@ -66,24 +59,32 @@ const items = [
     location: "",
     description: "Blue-framed racks with white shelves or blue storage bins.",
     images: ["/gallery/16.jpeg", "/gallery/15.jpeg"],
-    size: "lg:col-span-1",
+    height: null,
   },
-    {
-    title: "Blue Racks and Bins",
+  {
+    title: "Green Store Fit-out",
+    category: "Supermarket",
+    location: "",
+    description: "Green and white racks along the walls and aisles.",
+    images: ["/gallery/6_1.jpeg", "/gallery/6_2.jpeg", "/gallery/6_3.jpeg"],
+    height: null,
+  },
+  {
+    title: "Red Edge Racks",
     category: "Wall Racks",
     location: "",
-    description: "Blue-framed racks with white shelves or blue storage bins.",
+    description: "White shelving with red edge strips.",
     images: ["/gallery/18_1.jpeg"],
-    size: "lg:col-span-1",
+    height: null,
   },
-    {
-    title: "Orange Rack",
-    category: "Wall Racks",
-    location: "",
-    description: "Blue-framed racks with white shelves or blue storage bins.",
-    images: ["/gallery/19.jpeg"],
-    size: "lg:col-span-1",
-  },
+//   {
+//     title: "Orange Rack",
+//     category: "Wall Racks",
+//     location: "",
+//     description: "White wall racks with orange and green edge strips.",
+//     images: ["/gallery/19.jpeg"],
+//     height: null,
+//   },
 ]
 
 const navBtn =
@@ -118,48 +119,48 @@ export default function GalleryGrid() {
           <p className="mt-3 text-slate-500">Tap any card to see more photos.</p>
         </header>
 
-        <div className="grid grid-flow-dense auto-rows-[280px] gap-5 sm:grid-cols-2 lg:auto-rows-[250px] lg:grid-cols-4">
-          {items.map((g, i) => (
-            <button
-              key={i}
-              type="button"
-              onClick={() => open(i)}
-              aria-haspopup="dialog"
-              className={`group relative isolate overflow-hidden rounded-3xl bg-slate-200 text-left shadow-[0_10px_30px_rgba(15,40,90,0.10)] transition duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_rgba(15,40,90,0.25)] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-sky-500 ${g.size}`}
-            >
-              <img
-                src={g.images[0]}
-                alt={g.title}
-                loading="lazy"
-                decoding="async"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-              />
-              <span className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
-              {/* light sweep on hover */}
-              <span className="absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/20 opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
-              {/* inner frame */}
-              <span className="absolute inset-3 rounded-2xl border border-white/0 transition duration-500 group-hover:border-white/50" />
+<div className="columns-2 gap-3 sm:gap-4 md:columns-3 lg:columns-4 xl:columns-5">
+  {items.map((g, i) => (
+    <button
+      key={i}
+      type="button"
+      onClick={() => open(i)}
+      aria-haspopup="dialog"
+      className="group mb-4 block w-full break-inside-avoid text-left focus-visible:outline focus-visible:outline-4 focus-visible:outline-sky-500"
+    >
+      {/* image tile */}
+      <span className="relative block overflow-hidden rounded-2xl bg-slate-100">
+        <img
+          src={g.images[0]}
+          alt={g.title}
+          loading="lazy"
+          decoding="async"
+          style={g.height ? { height: g.height } : undefined}
+          className={`block w-full object-contain ${g.height ? "" : "h-auto"}`}
+        />
 
-              <span className="absolute left-5 top-5 rounded-full border border-white/30 bg-slate-900/50 px-3 py-1 text-[0.7rem] font-bold uppercase tracking-wider text-white backdrop-blur-md">
-                {g.category}
-              </span>
-              <span className="absolute right-5 top-5 grid h-10 w-10 place-items-center rounded-full bg-white text-slate-900 transition duration-300 sm:translate-y-2 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus-visible:translate-y-0 sm:group-focus-visible:opacity-100">
-                <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
-              </span>
+        {/* dark tint on hover */}
+        <span className="absolute inset-0 bg-slate-950/0 transition group-hover:bg-slate-950/25" />
 
-              <span className="absolute inset-x-0 bottom-0 block p-6">
-                <span className="block text-lg font-extrabold leading-snug text-white">{g.title}</span>
-                {g.location && (
-                  <span className="mt-2 flex items-center gap-1.5 text-xs font-medium text-white/75">
-                    <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                    {g.location}
-                  </span>
-                )}
-                <span className="mt-3 block h-1 w-10 rounded-full bg-brand transition-all duration-500 group-hover:w-24" />
-              </span>
-            </button>
-          ))}
-        </div>
+        <span className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white text-slate-900 opacity-0 shadow transition group-hover:opacity-100 group-focus-visible:opacity-100">
+          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        </span>
+
+        {g.images.length > 1 && (
+          <span className="absolute bottom-3 right-3 rounded-full bg-slate-950/70 px-2.5 py-1 text-[0.7rem] font-bold text-white">
+            {g.images.length} photos
+          </span>
+        )}
+      </span>
+
+      {/* caption below the image */}
+      <span className="block px-1.5 pt-2">
+        <span className="block text-sm font-bold leading-snug text-navy">{g.title}</span>
+        <span className="block text-xs text-slate-500">{g.category}</span>
+      </span>
+    </button>
+  ))}
+</div>
       </div>
 
       <dialog
@@ -220,7 +221,6 @@ export default function GalleryGrid() {
           </div>
         </div>
       </dialog>
-
     </section>
   )
 }
