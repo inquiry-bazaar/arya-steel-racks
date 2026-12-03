@@ -18,7 +18,7 @@ import { Logo } from "./Navbar";
 import { categoryList } from "@/data/products";
 
 const contact = {
-  address: "Arya Industry Ground Floor Plot AT Kh No-13. 18/1 And 8 G Near Cocacola Factory Najafgarh South West Delhi-110043",
+  address: "Ground Floor Plot AT Kh No-13. 18/1 And 8 G Near Cocacola Factory Najafgarh South West Delhi-110043",
   phone: "+91 8587901795",
   email: "aryaindustry36@gmail.com",
   whatsapp: "+918587901795",
@@ -212,7 +212,7 @@ export default function Footer() {
             className="block text-[24px] sm:text-[45px] lg:text-[65px] font-semibold tracking-[3px] text-transparent"
             style={{ WebkitTextStroke: "1px rgba(10,31,68,0.08)" }}
           >
-            STEEL RACKS
+          Arya Insulation 
           </span>
         </div>
       </div>
@@ -225,7 +225,7 @@ export default function Footer() {
     <div className="sm:col-span-2 lg:col-span-1 max-w-[400px]">
       <Logo />
       <p className="mt-5 text-[15px] leading-7 text-slate-600">
-        Arya Industry is India’s leading manufacturer and supplier of premium-quality Supermarket Display Racks, Wooden Rack, Vegetable Rack, Grocery Display Rack, Slotted Angle Rack, Shopping Trolley and Basket, Cash Counter, Bingo Rack, Snacks Rack, Industrial Storage, and more. Optimize your store space with Arya Industry’s exclusive range of supermarket racks.
+        Arya Insulation is India’s leading manufacturer and supplier of premium-quality Supermarket Display Racks, Wooden Rack, Vegetable Rack, Grocery Display Rack, Slotted Angle Rack, Shopping Trolley and Basket, Cash Counter, Bingo Rack, Snacks Rack, Industrial Storage, and more. Optimize your store space with Arya Insulation’s exclusive range of supermarket racks.
       </p>
 
       <div className="flex flex-wrap items-center gap-3 mt-7">

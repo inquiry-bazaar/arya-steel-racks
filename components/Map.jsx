@@ -1,9 +1,9 @@
 const PLACE_QUERY =
-  "Arya Industry Supermarket Rack, Slotted Angle Rack and Shopping Trolley Manufacturer, Nangli Sakrawati, New Delhi 110043"
+  "Arya Insulation Supermarket Rack, Slotted Angle Rack and Shopping Trolley Manufacturer, Nangli Sakrawati, New Delhi 110043"
 
 export default function Map({
-  address = "Arya Industry Ground Floor Plot AT Kh No-13. 18/1 And 8 G Near Cocacola Factory Najafgarh South West Delhi-110043",
-  title = "Arya Industry location",
+  address = "Arya Insulation Ground Floor Plot AT Kh No-13. 18/1 And 8 G Near Cocacola Factory Najafgarh South West Delhi-110043",
+  title = "Arya Insulation location",
   zoom = 15,
   height = 450,
 }) {
