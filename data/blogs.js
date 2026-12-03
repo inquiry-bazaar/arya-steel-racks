@@ -1,4 +1,4 @@
-import db from "@/utils/db"
+import db from "@/lib/db"
 import Blog from "@/models/Blogs"
 
 export const slugify = (s = "") =>
