@@ -3,7 +3,7 @@ import { revalidatePath } from "next/cache"
 import { isAdmin } from "@/lib/auth"
 import db from "@/lib/db"
 import Blog from "@/models/Blogs"
-import { getBlogs, pickBlog, slugify } from "@/lib/blogs"
+import { getBlogs, pickBlog, slugify } from "@/data/blogs"
 
 export const dynamic = "force-dynamic"
 

@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, CalendarDays, Clock } from "lucide-react"
-import { getBlog, thumb } from "@/lib/blogs"
+import { getBlog, thumb } from "@/data/blogs"
 
 export const revalidate = 60
 

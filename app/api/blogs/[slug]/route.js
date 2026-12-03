@@ -3,7 +3,7 @@ import { revalidatePath } from "next/cache"
 import { isAdmin } from "@/lib/auth"
 import db from "@/lib/db"
 import Blog from "@/models/Blogs"
-import { getBlog, pickBlog } from "@/lib/blogs"
+import { getBlog, pickBlog } from "@/data/blogs"
 import { deleteImage } from "@/lib/r2"
 
 const unauthorized = () => NextResponse.json({ message: "Unauthorized" }, { status: 401 })

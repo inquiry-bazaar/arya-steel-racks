@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { ArrowRight, CalendarDays } from "lucide-react"
-import { getBlogs, thumb } from "@/lib/blogs"
+import { getBlogs, thumb } from "@/data/blogs"
 
 const fmt = (d) =>
   new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
@@ -12,7 +12,7 @@ export default async function BlogPage() {
     blogs = await getBlogs()
   } catch (e) {
     failed = true
-    console.error("Failed to load blogs:", e.message) // e.g. DB unreachable; ISR retries in 60s
+    console.error("Failed to load blogs:", e.message) 
   }
 
   return (

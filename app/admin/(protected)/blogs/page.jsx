@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getBlogs, thumb } from "@/lib/blogs";
+import { getBlogs, thumb } from "@/data/blogs";
 import DeleteButton from "@/components/admin/DeleteButton";
 
 export const dynamic = "force-dynamic";

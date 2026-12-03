@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getBlog } from "@/lib/blogs";
+import { getBlog } from "@/data/blogs";
 import BlogForm from "@/components/admin/BlogForm";
 
 export const dynamic = "force-dynamic";

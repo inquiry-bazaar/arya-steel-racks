@@ -181,3 +181,18 @@ export const faqs = [
       "Click Get a Quote, call +91 8587901795 or message us on WhatsApp with your requirement and store size, and we will send you the price.",
   },
 ];
+
+
+
+const img = (seed) => `https://picsum.photos/seed/${seed}/1200/900`
+
+export const gallery = [
+  { id: 1, title: "Annual Meet 2026", category: "Events", date: "2026-11-14", location: "New Delhi", image: img("meet"), span: "lg:col-span-2 lg:row-span-2", description: "Highlights from our yearly gathering, with talks, awards and an evening of celebration." },
+  { id: 2, title: "Team Workshop", category: "Training", date: "2026-10-02", location: "Pune", image: img("workshop"), span: "", description: "A hands-on session where teams worked through real project challenges together." },
+  { id: 3, title: "Community Drive", category: "Social", date: "2026-09-18", location: "Jaipur", image: img("community"), span: "", description: "Volunteers came together to support local families and schools." },
+  { id: 4, title: "Product Launch", category: "Events", date: "2026-08-25", location: "Mumbai", image: img("launch"), span: "lg:col-span-2", description: "The first look at our newest offering, shared with partners and customers." },
+  { id: 5, title: "Office Opening", category: "Milestones", date: "2026-07-09", location: "Bengaluru", image: img("office"), span: "lg:row-span-2", description: "Doors open at our new workspace, built for collaboration." },
+  { id: 6, title: "Award Night", category: "Milestones", date: "2026-06-21", location: "Hyderabad", image: img("award"), span: "lg:col-span-2", description: "Recognising the people whose work made the year memorable." },
+  { id: 7, title: "Green Campaign", category: "Social", date: "2026-06-05", location: "Chandigarh", image: img("green"), span: "", description: "A tree plantation drive held on World Environment Day." },
+  { id: 8, title: "Leadership Summit", category: "Training", date: "2026-04-12", location: "Gurugram", image: img("summit"), span: "lg:col-span-3", description: "Two days of strategy, mentoring and open conversations about what comes next." },
+]
