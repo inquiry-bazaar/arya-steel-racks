@@ -53,6 +53,7 @@ export const navLinks = [
   { label: "About Us", href: "/about" },
   { label: "Our Articles", href: "/blogs" },  
   { label: "Contact Us", href: "/contact" },
+    { label: "Gallery", href: "/gallery" },
 ];
 
 export const Footernav = [
@@ -61,6 +62,7 @@ export const Footernav = [
   { label: "About Us", href: "/about" },
   { label: "Our Articles", href: "/blogs" },  
   { label: "Contact Us", href: "/contact" },
+     { label: "Gallery", href: "/gallery" },
    { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Terms & Conditions", href: "/terms-and-conditions" },
 ];

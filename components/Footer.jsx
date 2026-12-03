@@ -13,7 +13,7 @@ import {
   FaEnvelope,
   FaWhatsapp,
 } from "react-icons/fa";
-import { Footernav, navLinks } from "@/data/content";
+import { Footernav } from "@/data/content";
 import { Logo } from "./Navbar";
 import { categoryList } from "@/data/products";
 
