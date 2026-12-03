@@ -223,10 +223,10 @@ export default function Navbar() {
                 onFocus={() => setMega(!!link.dropdown)}
                 aria-current={active ? "page" : undefined}
                 aria-haspopup={link.dropdown ? "true" : undefined}
-                className={`relative flex items-center gap-1 whitespace-nowrap text-[16.5px] font-semibold transition hover:text-navy-500 ${
+                className={`relative flex items-center gap-1 whitespace-nowrap text-[16.5px] font-semibold transition-colors hover:text-navy ${
                   active || (link.dropdown && mega)
-                    ? "text-navy-500"
-                    : "text-navy"
+                    ? "text-navy"
+                    : "text-sky-500"
                 }`}
               >
                 {link.label}
@@ -242,7 +242,7 @@ export default function Navbar() {
                 {active && (
                   <motion.span
                     layoutId="underline"
-                    className="absolute -bottom-2 left-0 h-[2px] w-full bg-brand"
+                    className="absolute -bottom-2 left-0 h-[2px] w-full bg-navy"
                   />
                 )}
               </Link>
@@ -445,8 +445,8 @@ export default function Navbar() {
                   <Link
                     href={link.href}
                     aria-current={active ? "page" : undefined}
-                    className={`block py-3 pl-3 text-sm font-semibold transition ${
-                      active ? "text-brand" : "text-navy"
+                    className={`block py-3 pl-3 text-sm font-semibold transition-colors hover:text-navy ${
+                      active ? "text-navy" : "text-sky-500"
                     }`}
                   >
                     {link.label}
@@ -457,7 +457,9 @@ export default function Navbar() {
                     aria-label="Show categories"
                     aria-expanded={mobileProducts}
                     onClick={() => setMobileProducts(!mobileProducts)}
-                    className="p-2"
+                    className={`p-2 transition-colors hover:text-navy ${
+                      active || mobileProducts ? "text-navy" : "text-sky-500"
+                    }`}
                   >
                     <ChevronDown
                       className={`h-4 w-4 transition-transform ${
@@ -477,18 +479,18 @@ export default function Navbar() {
                           key={category.slug}
                           href={`/${category.slug}`}
                           aria-current={categoryActive ? "page" : undefined}
-                          className={`block py-2 text-[13.5px] transition ${
+                          className={`block py-2 text-[13.5px] transition-colors ${
                             categoryActive
-                              ? "font-bold text-brand"
-                              : "text-navy/80 hover:text-brand"
+                              ? "font-bold text-navy"
+                              : "text-sky-500 hover:text-navy"
                           }`}
                         >
                           {category.name}{" "}
                           <span
                             className={
                               categoryActive
-                                ? "text-brand/70"
-                                : "text-navy/40"
+                                ? "text-navy/70"
+                                : "text-sky-500/70"
                             }
                           >
                             ({category.count})
@@ -504,10 +506,10 @@ export default function Navbar() {
                 key={link.label}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`block border-l-2 py-3 pl-3 text-sm font-semibold transition ${
+                className={`block border-l-2 py-3 pl-3 text-sm font-semibold transition-colors ${
                   active
-                    ? "border-brand text-brand"
-                    : "border-transparent text-navy hover:text-brand"
+                    ? "border-navy text-navy"
+                    : "border-transparent text-sky-500 hover:text-navy"
                 }`}
               >
                 {link.label}
