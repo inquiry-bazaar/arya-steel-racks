@@ -223,9 +223,9 @@ export default function Navbar() {
                 onFocus={() => setMega(!!link.dropdown)}
                 aria-current={active ? "page" : undefined}
                 aria-haspopup={link.dropdown ? "true" : undefined}
-                className={`relative flex items-center gap-1 whitespace-nowrap text-[16.5px] font-semibold transition hover:text-brand ${
+                className={`relative flex items-center gap-1 whitespace-nowrap text-[16.5px] font-semibold transition hover:text-navy-500 ${
                   active || (link.dropdown && mega)
-                    ? "text-brand"
+                    ? "text-navy-500"
                     : "text-navy"
                 }`}
               >
