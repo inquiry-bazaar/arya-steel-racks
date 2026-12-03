@@ -211,7 +211,7 @@ export default function Navbar() {
         <Logo />
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-5 xl:flex 2xl:gap-8">
+        <nav className="hidden items-center gap-2 xl:flex 2xl:gap-3">
           {navLinks.map((link) => {
             const active = isActive(link);
 
@@ -223,10 +223,10 @@ export default function Navbar() {
                 onFocus={() => setMega(!!link.dropdown)}
                 aria-current={active ? "page" : undefined}
                 aria-haspopup={link.dropdown ? "true" : undefined}
-                className={`relative flex items-center gap-1 whitespace-nowrap text-[16.5px] font-semibold transition-colors hover:text-navy ${
+                className={`relative flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-2 text-[16.5px] font-semibold backdrop-blur-md transition-colors hover:bg-sky-200/60 hover:text-navy 2xl:px-4 ${
                   active || (link.dropdown && mega)
-                    ? "text-navy"
-                    : "text-sky-500"
+                    ? "bg-sky-200/60 text-navy"
+                    : "bg-sky-100/50 text-sky-600"
                 }`}
               >
                 {link.label}
@@ -242,7 +242,7 @@ export default function Navbar() {
                 {active && (
                   <motion.span
                     layoutId="underline"
-                    className="absolute -bottom-2 left-0 h-[2px] w-full bg-navy"
+                    className="absolute inset-x-4 bottom-1 h-[2px] rounded-full bg-navy"
                   />
                 )}
               </Link>
