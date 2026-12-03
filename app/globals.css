@@ -191,6 +191,6 @@ body {
 
 
 
-  .gallery-pop { animation: gallery-pop .3s ease-out; }
+        .gallery-pop { animation: gallery-pop .3s ease-out; }
         @keyframes gallery-pop { from { opacity: 0; transform: scale(.96) translateY(10px); } }
         @media (prefers-reduced-motion: reduce) { .gallery-pop { animation: none; } }

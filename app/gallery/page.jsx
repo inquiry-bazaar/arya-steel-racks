@@ -1,6 +1,5 @@
 import BgHeader from "@/components/BgHeader"
 import GalleryGrid from "@/components/GalleryGrid";
-import { gallery } from "@/data/content";
 
 export const revalidate = 60
 
@@ -14,7 +13,7 @@ export default function Gallery() {
           text="Journey to Success"
           backgroundImage="/products_banner.png"
         />
-     <GalleryGrid items={gallery} />
+     <GalleryGrid />
     
     </main>
   )
