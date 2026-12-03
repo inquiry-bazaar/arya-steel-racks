@@ -14,8 +14,8 @@ const fadeUp = {
 const FALLBACK_IMG = "/hero.webp";
 const LEFT_ART = "/hero-left.jpg";
 
-const SLANT = "polygon(33% 0, 100% 0, 100% 100%, 0 100%)";
-const SWOOSH = "polygon(40.5% 0, 27% 0, 0 92%, 0 103%)";
+const SLANT = "polygon(22% 0, 100% 0, 100% 100%, 0 100%)";
+const SWOOSH = "polygon(29.5% 0, 16% 0, 0 92%, 0 103%)";
 
 // Cards (first = top, second = bottom).
 // Below lg they sit in a row at the bottom of the banner; on lg they float.
@@ -107,12 +107,13 @@ export default function BgHeader({
         />
 
         <div className="section-pad relative z-10 flex w-full items-center pb-7 pt-6 sm:pb-10 sm:pt-8 lg:min-h-[566px] lg:pb-16">
+          {/* Right side banner */}
           <motion.div
             initial={{ opacity: 0, x: 60 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, delay: 0.2 }}
             className="absolute -top-[84px] bottom-0 hidden lg:block"
-            style={{ left: "max(60%, 600px)", right: "calc(50% - 50vw)" }}
+            style={{ left: "max(30%, 560px)", right: "calc(50% - 50vw)" }}
           >
             <div
               aria-hidden="true"
@@ -134,7 +135,7 @@ export default function BgHeader({
             variants={stagger}
             initial="hidden"
             animate="show"
-            className="relative z-10 w-full min-w-0 max-w-[640px] lg:max-w-[520px] xl:max-w-[600px] mt-4 ml-8"
+            className="relative z-10 w-full min-w-0 max-w-[640px] lg:max-w-[480px] xl:max-w-[560px] 2xl:max-w-[600px] mt-4 ml-8"
           >
             {breadcrumbs.length > 0 && (
               <motion.nav variants={fadeUp} aria-label="Breadcrumb" className="mb-3 w-full min-w-0 sm:mb-5">

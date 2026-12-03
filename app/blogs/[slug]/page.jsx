@@ -64,7 +64,7 @@ export default async function BlogDetailPage({ params }) {
         </div>
       </section>
 
-      <article className="relative z-10 mx-auto -mt-20 mb-16 w-full max-w-[1180px] px-4">
+      <article className="relative z-10 mx-auto -mt-20 mb-16 w-full max-w-full px-4">
         <div className="rounded-[28px] bg-white p-6 shadow-[0_18px_50px_rgba(15,40,90,0.14)] md:p-12">
           <div className="grid items-start gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12">
             <div className="md:sticky md:top-28 md:self-start">

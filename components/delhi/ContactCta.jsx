@@ -27,7 +27,7 @@ export default function ContactCta() {
             title="Map to Arya Insulation, Najafgarh"
             loading="lazy"
             src="https://www.google.com/maps?q=Arya+Industry+Near+Cocacola+Factory+Najafgarh+Delhi+110043&output=embed"
-            className="h-[200px] w-full rounded-xl border border-gray-300 grayscale"
+            className="h-[200px] w-full rounded-xl border border-gray-300"
           />
           <a href="https://www.google.com/maps/search/?api=1&query=Arya+Industry+Near+Cocacola+Factory+Najafgarh+Delhi+110043" className="underline">
             Open in Google Maps →
