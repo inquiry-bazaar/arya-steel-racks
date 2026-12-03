@@ -25,7 +25,7 @@ const STATS = [
   { to: 15, suffix: "+", label: "Years of manufacturing" },
   { to: 5000, suffix: "+", label: "Stores and shops equipped" },
   { to: 25, suffix: "+", label: "States delivered to" },
-  { text: "7 to 10", label: "Days typical delivery" },
+  { to: 150, suffix: "+", label: "Numbers of employees" },
 ];
 
 function CountUp({ to, suffix = "" }) {

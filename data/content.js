@@ -55,6 +55,16 @@ export const navLinks = [
   { label: "Contact Us", href: "/contact" },
 ];
 
+export const Footernav = [
+  { label: "Home", href: "/" },
+  { label: "Products", href: "/products", dropdown: true },
+  { label: "About Us", href: "/about" },
+  { label: "Our Articles", href: "/blogs" },  
+  { label: "Contact Us", href: "/contact" },
+   { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms & Conditions", href: "/terms-and-conditions" },
+];
+
 const FEATURED = [
   "Double Sided Gondola Retail Display Rack",
   "Single Sided Wall Retail Display Rack",

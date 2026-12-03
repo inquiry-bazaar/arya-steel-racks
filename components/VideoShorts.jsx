@@ -137,12 +137,12 @@ function MainCard({ video, playing, onPlay }) {
     <div className="relative aspect-video h-full w-full overflow-hidden rounded-[1.6rem] border-[5px] border-white bg-[#0f1f4b] shadow-[0_34px_60px_-18px_rgba(15,40,120,0.6)] lg:aspect-auto lg:rounded-[3cqw] lg:border-[length:0.5cqw]">
       {playing ? (
         <iframe
-          className="absolute inset-0 h-full w-full"
-          src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&playsinline=1`}
-          title={video.title}
-          allow="autoplay; encrypted-media; picture-in-picture"
-          allowFullScreen
-        />
+  className="absolute inset-0 h-full w-full"
+  src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&mute=1&loop=1&playlist=${video.id}&rel=0&playsinline=1`}
+  title={video.title}
+  allow="autoplay; encrypted-media; picture-in-picture"
+  allowFullScreen
+/>
       ) : (
         <>
           <Media video={video} />
@@ -197,35 +197,27 @@ function MainCard({ video, playing, onPlay }) {
 
 function Thumb({ video, index, onSelect }) {
   const short = video.type === "short";
+
   return (
-    <button
-      type="button"
-      onClick={onSelect}
+    <div
       title={video.title}
-      aria-label={`Play ${video.title}`}
+      className="group relative aspect-[4/3] w-[44%] shrink-0 snap-start overflow-hidden rounded-[1.1rem] border-[4px] border-white bg-[#0f1f4b] shadow-[0_16px_28px_-10px_rgba(10,30,100,0.6)] lg:w-auto lg:rounded-[1.4cqw] lg:border-[length:0.32cqw]"
       style={{ "--r": `${THUMB_TILT[index % THUMB_TILT.length]}deg` }}
-      className="group relative aspect-[4/3] w-[44%] shrink-0 snap-start overflow-hidden rounded-[1.1rem] border-[4px] border-white bg-[#0f1f4b] shadow-[0_16px_28px_-10px_rgba(10,30,100,0.6)] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-4 focus-visible:outline-orange-400 lg:w-auto lg:rotate-[var(--r)] lg:rounded-[1.4cqw] lg:border-[length:0.32cqw]"
     >
-      <Media video={video} />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10" />
+      <iframe
+        className="absolute inset-0 h-full w-full"
+        src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&mute=1&loop=1&playlist=${video.id}&controls=0&rel=0&playsinline=1`}
+        title={video.title}
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowFullScreen
+      />
 
       {short && (
-        <span className="absolute left-[6%] top-[6%] flex items-center gap-1 rounded-full bg-black/70 px-2 py-0.5 text-[10px] font-bold text-white lg:gap-[0.3cqw] lg:px-[0.7cqw] lg:text-[length:1.05cqw]">
-          <span className="flex h-3 w-3 items-center justify-center rounded-[3px] bg-[#ff0000] lg:h-[1.1cqw] lg:w-[1.1cqw]">
-            <Play className="h-2 w-2 fill-white text-white lg:h-[0.6cqw] lg:w-[0.6cqw]" />
-          </span>
+        <span className="pointer-events-none absolute left-[6%] top-[6%] z-10 rounded-full bg-black/70 px-2 py-0.5 text-[10px] font-bold text-white">
           Shorts
         </span>
       )}
-
-      <span className="absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-black/20 transition-transform duration-300 group-hover:scale-110 lg:h-[3.2cqw] lg:w-[3.2cqw] lg:border-[length:0.22cqw]">
-        <Play className="ml-0.5 h-4 w-4 fill-white text-white lg:h-[1.4cqw] lg:w-[1.4cqw]" />
-      </span>
-
-      <span className="absolute bottom-[6%] right-[6%] rounded-md bg-black/70 px-1.5 text-[10px] font-semibold text-white lg:px-[0.6cqw] lg:text-[length:1cqw]">
-        {video.duration}
-      </span>
-    </button>
+    </div>
   );
 }
 
@@ -234,7 +226,7 @@ function Thumb({ video, index, onSelect }) {
 export default function VideoVlogs() {
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(true);
   const [page, setPage] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [touching, setTouching] = useState(false);

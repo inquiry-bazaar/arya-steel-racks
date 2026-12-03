@@ -13,7 +13,7 @@ import {
   FaEnvelope,
   FaWhatsapp,
 } from "react-icons/fa";
-import { navLinks } from "@/data/content";
+import { Footernav, navLinks } from "@/data/content";
 import { Logo } from "./Navbar";
 import { categoryList } from "@/data/products";
 
@@ -219,7 +219,8 @@ export default function Footer() {
 
 {/* Main content */}
 <div className="relative z-10 max-w-[1450px] mx-auto px-6 md:px-12 pt-16 pb-14">
-  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.7fr_1.35fr_1fr_1.35fr] gap-12 lg:gap-6 xl:gap-10">
+  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.5fr_1.35fr] gap-12 
+  lg:gap-6 xl:gap-10">
     {/* About */}
     <div className="sm:col-span-2 lg:col-span-1 max-w-[400px]">
       <Logo />
@@ -243,9 +244,9 @@ export default function Footer() {
       </div>
     </div>
 
-    <FooterColumn title="Pages" links={navLinks} />
+    <FooterColumn title="Pages" links={Footernav} />
 <FooterColumn title="Our Categories" links={categoryLinks} />
-    <FooterColumn title="Legal" links={legal} />
+    {/* <FooterColumn title="Legal" links={legal} /> */}
 
     <div className="sm:col-span-2 lg:col-span-1">
       <ContactColumn />
