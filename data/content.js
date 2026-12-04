@@ -97,8 +97,8 @@ export const industries = [
   { name: "Garment & Apparel", image: "/images/industries/garments_o.webp", desc: "Hanging stands, saree racks and nesting tables.", cat: "Garment & Apparel" },
   { name: "Footwear, Beauty & Pharmacy", image: "/images/industries/multi.webp", desc: "Shoe, cosmetic and medicine racks.", cat: "Footwear, Beauty & Pharmacy" },
   { name: "Electronics, Books & Gifts", image: "/images/industries/elec.webp", desc: "Display racks for electronics, books and gifts.", cat: "Electronics, Books & Gifts" },
-  { name: "Fixtures & Accessories", image: "/images/industries/peg.webp", desc: "Slatwall, pegboards and custom branded stands.", cat: "Fixtures & Accessories" },
-  { name: "Counters, Trolleys & Baskets", image: "/images/industries/cash-checkout-counter.webp", desc: "Checkout counters, trolleys and baskets.", cat: "Counters, Trolleys & Baskets" },
+  { name: "Fixtures & Accessories", image: "/products/two-way-garment-retail-display-stand.webp", desc: "Slatwall, pegboards and custom branded stands.", cat: "Fixtures & Accessories" },
+  { name: "Counters, Trolleys & Baskets", image: "/products/onion_potato.webp", desc: "Checkout counters, trolleys and baskets.", cat: "Counters, Trolleys & Baskets" },
 ].map(({ cat, ...i }) => ({
   ...i,
   stats: [

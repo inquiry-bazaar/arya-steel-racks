@@ -61,13 +61,21 @@ export default function ProductCard({ p }) {
   return (
     <article
       className={
-        "group relative flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-white transition-shadow duration-200 sm:rounded-2xl " +
+        "group relative isolate flex h-full min-w-0 flex-col overflow-hidden rounded-xl border bg-white transition-shadow duration-200 sm:rounded-2xl " +
         "[@media(hover:hover)]:hover:shadow-[0_18px_40px_-20px_rgba(15,29,74,0.35)] " +
         (featured
           ? "border-brand/60 shadow-[0_10px_28px_-16px_rgba(249,115,22,0.5)]"
           : "border-[#e3e9f6] shadow-sm")
       }
     >
+      {/* makes the whole card clickable */}
+      <Link
+        href={href}
+        className="absolute inset-0 z-10"
+        tabIndex={-1}
+        aria-hidden="true"
+      />
+
       <div
         className={
           "relative aspect-[4/3] w-full shrink-0 overflow-hidden " +
@@ -102,7 +110,7 @@ export default function ProductCard({ p }) {
         <Link
           href={href}
           aria-label={`View ${name}`}
-          className="absolute bottom-2 right-2 grid h-8 w-8 place-items-center rounded-full bg-brand text-white shadow-[0_8px_18px_-6px_rgba(249,115,22,0.7)] transition active:scale-95 sm:bottom-3 sm:right-3 sm:h-10 sm:w-10 [@media(hover:hover)]:hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="absolute bottom-2 right-2 z-20 grid h-8 w-8 place-items-center rounded-full bg-brand text-white shadow-[0_8px_18px_-6px_rgba(249,115,22,0.7)] transition active:scale-95 sm:bottom-3 sm:right-3 sm:h-10 sm:w-10 [@media(hover:hover)]:hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           <ArrowIcon />
         </Link>
@@ -128,7 +136,7 @@ export default function ProductCard({ p }) {
         <div className="mt-2.5 grid grid-cols-2 gap-1.5 sm:mt-4 sm:flex sm:items-center sm:gap-2">
           <Link
             href={href}
-            className="col-span-2 inline-flex h-9 min-w-0 items-center justify-center rounded-lg border border-[#e3e9f6] bg-white px-2 text-[12.5px] font-bold text-navy transition active:scale-[0.98] sm:h-11 sm:flex-1 sm:rounded-xl sm:px-3 sm:text-[14px] [@media(hover:hover)]:hover:border-brand [@media(hover:hover)]:hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="relative z-20 col-span-2 inline-flex h-9 min-w-0 items-center justify-center rounded-lg border border-[#e3e9f6] bg-white px-2 text-[12.5px] font-bold text-navy transition active:scale-[0.98] sm:h-11 sm:flex-1 sm:rounded-xl sm:px-3 sm:text-[14px] [@media(hover:hover)]:hover:border-brand [@media(hover:hover)]:hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             Details
           </Link>
@@ -138,7 +146,7 @@ export default function ProductCard({ p }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Enquire about ${name} on WhatsApp`}
-            className="grid h-9 place-items-center rounded-lg bg-[#25d366] text-white transition active:scale-95 sm:h-11 sm:w-11 sm:shrink-0 sm:rounded-xl [@media(hover:hover)]:hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25d366]"
+            className="relative z-20 grid h-9 place-items-center rounded-lg bg-[#25d366] text-white transition active:scale-95 sm:h-11 sm:w-11 sm:shrink-0 sm:rounded-xl [@media(hover:hover)]:hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25d366]"
           >
             <WhatsAppIcon />
           </a>
@@ -146,7 +154,7 @@ export default function ProductCard({ p }) {
           <a
             href={`tel:${PHONE_NUMBER}`}
             aria-label="Call Arya Display Rack"
-            className="grid h-9 place-items-center rounded-lg bg-navy text-white transition active:scale-95 sm:h-11 sm:w-11 sm:shrink-0 sm:rounded-xl [@media(hover:hover)]:hover:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+            className="relative z-20 grid h-9 place-items-center rounded-lg bg-navy text-white transition active:scale-95 sm:h-11 sm:w-11 sm:shrink-0 sm:rounded-xl [@media(hover:hover)]:hover:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
           >
             <PhoneIcon />
           </a>

@@ -3,6 +3,7 @@ import ProductCard from "@/components/ProductCard";
 import CategorySlider from "@/components/CategorySlider";
 import { catalogue, categoryList } from "@/data/products";
 import BgHeader from "@/components/BgHeader";
+import CTABanner from "@/components/CTABanner";
 
 export const metadata = {
   title: "Display Steel Racks for Every Shop | Arya Insulation",
@@ -99,6 +100,7 @@ export default function ProductsPage() {
           ))}
         </div>
       </section>
+      <CTABanner/>
     </main>
   );
 }
