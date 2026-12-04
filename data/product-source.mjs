@@ -1798,7 +1798,7 @@ export const raw = [
   },
   {
     title: "Island Fruit and Vegetable Retail Display Rack",
-    image : "/products/island.png" ,
+    image : "/products/island.webp" ,
     category: "Fruit & Vegetable Retail Display Racks",
     subtitle: "",
     desc: "Looking for a practical fruit and vegetable rack solution? Arya Insulation Pvt Ltd manufactures the island fruit and vegetable retail display rack with an MS steel primary structure for fruit shops, vegetable markets and supermarket produce sections. The layout, dimensions, display levels and finish can be planned according to your merchandise and store space.",
@@ -6540,7 +6540,7 @@ export const raw = [
         { q: "What is the load capacity and available size?", a: "Load capacity and final dimensions depend on the approved design and intended merchandise. Share your product weight and site measurements so the manufacturer can confirm the specification." },
       ],
     },
-  }, 
+  },
   {
     title: "Floor Standing Promotional Retail Display Rack",
     image: "/products/floor-standing-promotional-retail-display-rack.webp",
