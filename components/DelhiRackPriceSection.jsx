@@ -61,7 +61,7 @@ export default function DelhiRackPriceSection() {
       <div
         className="absolute inset-0 -z-10 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: "url('/price_banner.png')",
+          backgroundImage: "url('/price_banner_.webp')",
         }}
       />
 
@@ -175,6 +175,8 @@ export default function DelhiRackPriceSection() {
               >
                 <div className="flex h-[52px] w-[58px] items-center justify-center rounded-full bg-[#fff6ed]">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={item.image}
                     alt={item.name}
                     className="h-11 w-12 object-contain"
@@ -269,6 +271,8 @@ export default function DelhiRackPriceSection() {
                   <div className="absolute h-[90px] w-[120px] rounded-[40%] bg-[#ffe7d0] transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110" />
 
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={item.image}
                     alt={item.name}
                     className="relative z-10 h-[112px] w-full object-contain transition-transform duration-500 group-hover:scale-110"

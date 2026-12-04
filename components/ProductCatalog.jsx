@@ -24,7 +24,7 @@ export default function ProductCatalog() {
                 href={`/${c.slug}`}
                 className="group relative block aspect-[4/5] overflow-hidden rounded-xl bg-slate-200 shadow-sm transition hover:shadow-xl max-sm:last:odd:col-span-2 max-sm:last:odd:aspect-[8/5] sm:rounded-2xl"
               >
-                <MediaSlot
+                <MediaSlot loading="lazy"
                   src={c.image || items[0]?.image}
                   alt={c.name}
                   className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"

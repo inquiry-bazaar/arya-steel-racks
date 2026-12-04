@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
+  useInView,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
@@ -140,6 +141,7 @@ function Guy({ item, index }) {
       <AnimatePresence mode="wait" initial={false}>
         <motion.img
           key={index}
+          loading="lazy"
           src={item.gif}
           alt={`Presenter talking about ${item.name}'s review`}
           draggable={false}
@@ -207,6 +209,7 @@ function ReviewCard({ item, index, active }) {
     {/* the photo */}
     <div className="absolute inset-0" style={maskStyle}>
       <motion.img
+        loading="lazy"
         src={item.image}
         alt=""
         draggable={false}
@@ -261,6 +264,7 @@ function ReviewCard({ item, index, active }) {
           <span className="absolute -bottom-1.5 -right-1.5 h-14 w-14 rounded-full bg-brand/30" />
           {item.avatar ? (
             <img
+              loading="lazy"
               src={item.avatar}
               alt={item.name}
               draggable={false}
@@ -287,6 +291,7 @@ function ReviewCard({ item, index, active }) {
 
 export default function Testimonials({ items = DEFAULT_ITEMS }) {
   const ref = useRef(null);
+  const nearView = useInView(ref, { once: true, margin: "600px" });
   const [active, setActive] = useState(0);
   const total = items.length;
 const [showGif, setShowGif] = useState(false);
@@ -304,12 +309,13 @@ useEffect(() => {
   });
 
  useEffect(() => {
+  if (!nearView) return;
   items.forEach((it) => {
     if (showGif && it.gif) new window.Image().src = it.gif;
     if (it.image) new window.Image().src = it.image;
     if (it.avatar) new window.Image().src = it.avatar;
   });
-}, [items, showGif]);
+}, [items, showGif, nearView]);
 
   useMotionValueEvent(scrollYProgress, "change", (v) => {
     const next = Math.min(

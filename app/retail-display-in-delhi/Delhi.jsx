@@ -23,7 +23,7 @@ export default function Delhi() {
        eyebrow=""
        accent="#f97316"
        text="Know the process of our racks in Delhi."
-       backgroundImage="/products_banner.png"
+       backgroundImage="/products_banner_.webp"
        breadcrumbs={[
          { label: "Home", href: "/" },
          { label: "Retail Display In Delhi",  href: "/retail-display-in-delhi"},     

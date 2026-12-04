@@ -1006,7 +1006,7 @@ export const raw = [
   },
   {
     title: "6 Feet Retail Display Rack for Shop",
-    image : "/products/6_feet.png",
+    image : "/products/6_feet.webp",
     category: "Grocery & Kirana Retail Display Racks",
     subtitle: "",
     desc: "Looking for a practical iron rack for shop 6 feet solution? Arya Insulation Pvt Ltd manufactures the 6 feet retail display rack for shop with an MS steel primary structure for grocery & kirana retail display racks. The layout, dimensions, display levels and finish can be planned according to your merchandise and store space.",
@@ -1270,7 +1270,7 @@ export const raw = [
   },
   {
     title: "Kirana Counter Retail Display Rack",
-    image : "/products/kirana.png",
+    image : "/products/kirana.webp",
     category: "Grocery & Kirana Retail Display Racks",
     subtitle: "",
     desc: "Looking for a practical kirana store counter solution? Arya Insulation Pvt Ltd manufactures the kirana counter retail display rack with an MS steel primary structure for kirana stores, neighbourhood grocery shops and general stores. The layout, dimensions, display levels and finish can be planned according to your merchandise and store space.",
@@ -1534,7 +1534,7 @@ export const raw = [
   },
   {
     title: "Inclined Fruit Retail Display Rack",
-    image : "/products/incline_fruit_display.png",
+    image : "/products/incline_fruit_display.webp",
     category: "Fruit & Vegetable Retail Display Racks",
     subtitle: "",
     desc: "Looking for a practical fruit display stand for supermarket solution? Arya Insulation Pvt Ltd manufactures the inclined fruit retail display rack with an MS steel primary structure for fruit shops, vegetable markets and supermarket produce sections. The layout, dimensions, display levels and finish can be planned according to your merchandise and store space.",
@@ -1666,7 +1666,7 @@ export const raw = [
   },
   {
     title: "Basket Type Vegetable Retail Display Rack",
-    image : "/products/basket_type.png",
+    image : "/products/basket_type.webp",
     category: "Fruit & Vegetable Retail Display Racks",
     subtitle: "",
     desc: "Looking for a practical vegetable basket rack solution? Arya Insulation Pvt Ltd manufactures the basket type vegetable retail display rack with an MS steel primary structure for fruit shops, vegetable markets and supermarket produce sections. The layout, dimensions, display levels and finish can be planned according to your merchandise and store space.",
@@ -1732,7 +1732,7 @@ export const raw = [
   },
   {
     title: "Onion Potato Retail Display Rack",
-    image : "/products/onion_potato.png",
+    image : "/products/onion_potato.webp",
     category: "Fruit & Vegetable Retail Display Racks",
     subtitle: "",
     desc: "Looking for a practical onion potato rack solution? Arya Insulation Pvt Ltd manufactures the onion potato retail display rack with an MS steel primary structure for fruit shops, vegetable markets and supermarket produce sections. The layout, dimensions, display levels and finish can be planned according to your merchandise and store space.",
@@ -6540,7 +6540,7 @@ export const raw = [
         { q: "What is the load capacity and available size?", a: "Load capacity and final dimensions depend on the approved design and intended merchandise. Share your product weight and site measurements so the manufacturer can confirm the specification." },
       ],
     },
-  },
+  }, 
   {
     title: "Floor Standing Promotional Retail Display Rack",
     image: "/products/floor-standing-promotional-retail-display-rack.webp",

@@ -3,17 +3,13 @@
 import { useCallback, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, ShieldCheck, Users } from "lucide-react";
-import MediaSlot from "./MediaSlot";
+import Image from "next/image";
 import { media } from "@/data/content";
 import QuoteModal from "./QuoteModal";
 
-const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.2 } } };
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7 } },
-};
 
 const HERO_IMG = "/hero.webp";
+const HERO_SIZES = "(min-width: 1024px) 70vw, 100vw";
 const LEFT_ART = "/hero-left.jpg";
 
 const SLANT = "polygon(33% 0, 100% 0, 100% 100%, 0 100%)";
@@ -60,10 +56,13 @@ export default function Hero() {
       className="relative flex min-h-[660px] flex-col overflow-hidden bg-gradient-to-br from-white via-[#eef3fb] to-[#e3ebf8] pt-[124px] sm:min-h-[720px] lg:block lg:min-h-0 lg:pt-[84px]"
     >
       <div className="absolute inset-0 lg:hidden" aria-hidden="true">
-        <MediaSlot
+        <Image
           src={heroSrc}
           alt=""
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          fill
+          priority
+          sizes={HERO_SIZES}
+          className="object-cover object-center"
         />
         <div className="absolute inset-0" style={{ background: MOBILE_VEIL }} />
       </div>
@@ -85,10 +84,7 @@ export default function Hero() {
 
       <div className="section-pad relative z-10 flex items-center pb-6 pt-2 sm:pt-6 lg:min-h-[640px] lg:pb-16 lg:pt-8">
         {/* Desktop slanted image */}
-        <motion.div
-          initial={{ opacity: 0, x: 60 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1, delay: 0.2 }}
+        <div
           className="absolute -top-[84px] bottom-0 hidden lg:block"
           style={{ left: "max(30%, 600px)", right: "calc(50% - 50vw)" }}
         >
@@ -98,52 +94,48 @@ export default function Hero() {
           />
           <div className="absolute inset-0 overflow-hidden" style={{ clipPath: SLANT }}>
             <div className="relative h-full w-full">
-              <MediaSlot
+              <Image
                 src={heroSrc}
                 alt="Hero image"
-                className="absolute inset-0 h-full w-full object-cover"
+                fill
+                priority
+                sizes={HERO_SIZES}
+                className="object-cover"
               />
               <div className="absolute inset-x-0 top-0 h-[16%] bg-gradient-to-b from-white/80 to-transparent" />
             </div>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          animate="show"
+        <div
           className="relative z-10 w-full max-w-[720px]"
         >
-          <motion.span
-            variants={fadeUp}
+          <span
             className="inline-flex max-w-full items-center gap-2 rounded-full bg-white/85 px-3.5 py-1.5 text-[12px] font-semibold shadow-sm sm:px-4 sm:py-2 sm:text-[13px]"
           >
             <span className="h-2 w-2 shrink-0 rounded-full bg-brand sm:h-2.5 sm:w-2.5" />
             Manufacturer from New Delhi · Since 2011
-          </motion.span>
+          </span>
 
-          <motion.h1
-            variants={fadeUp}
+          <h1
             className="mt-4 text-[32px] font-extrabold leading-[1.12] tracking-tight text-navy sm:mt-6 sm:text-[48px] lg:text-[58px] lg:leading-[1.1]"
           >
             Retail Display Racks <br className="hidden lg:block" />
             for a More <span className="text-brand">Organized</span> <br className="hidden lg:block" />
             &amp; <span className="text-brand">Productive</span> Space
-          </motion.h1>
+          </h1>
 
-          <motion.p variants={fadeUp} className="mt-4 text-[16px] font-bold sm:mt-6 sm:text-[17px]">
+          <p className="mt-4 text-[16px] font-bold sm:mt-6 sm:text-[17px]">
             Durable. Customizable. Made in India.
-          </motion.p>
-          <motion.p
-            variants={fadeUp}
+          </p>
+          <p
             className="mt-1 max-w-[420px] text-[15px] leading-relaxed sm:text-[16px]"
           >
             Supermarket racks, garment stands, counters and trolleys, built for strength and a perfect finish.
-          </motion.p>
+          </p>
 
           {/* Buttons: stacked and full-width on phones, side by side from sm */}
-          <motion.div
-            variants={fadeUp}
+          <div
             className="mt-6 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6"
           >
             <a href="/products" className="btn-navy w-full justify-center sm:w-auto">
@@ -158,8 +150,8 @@ export default function Hero() {
               Get a Quote
               <ArrowRight className="h-4 w-4" />
             </button>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
 
       {/* ============ MOBILE: stat cards over the clear part of the image ============ */}

@@ -19,7 +19,7 @@ export default function Category({ category }) {
         eyebrow="Need a bulk Order for this product"
         accent="#f97316"
         text="Display racks, counters, trolleys and baskets built for supermarkets, garment stores and retail shops. Pick a product or scroll through everything."
-        backgroundImage="/products_banner.png"
+        backgroundImage="/products_banner_.webp"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: category.name, href: `/${category.slug}` },

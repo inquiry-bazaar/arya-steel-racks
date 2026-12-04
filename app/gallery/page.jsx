@@ -11,7 +11,7 @@ export default function Gallery() {
         eyebrow="Our Journey"
         accent="#f9c32f"
         text="A closer look at the racks we build and the spaces we transform"
-        backgroundImage="/products_banner.png"
+        backgroundImage="/products_banner_.webp"
       />
       <GalleryGrid />
     </main>

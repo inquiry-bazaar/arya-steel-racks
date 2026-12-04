@@ -65,7 +65,7 @@ export default function PrivacyPolicyPage() {
         eyebrow="Your privacy matters to us"
         accent="#f97316"
         text="No spam, ever. View our Privacy Policy for details on how we handle your information."
-        backgroundImage="/products_banner.png"
+        backgroundImage="/products_banner_.webp"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Privacy Policy" },     

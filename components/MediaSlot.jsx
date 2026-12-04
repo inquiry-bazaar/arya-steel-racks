@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ImageIcon } from "lucide-react";
 
-export default function MediaSlot({ src, alt, className = "" }) {
+export default function MediaSlot({ src, alt, className = "", loading }) {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
@@ -18,5 +18,5 @@ export default function MediaSlot({ src, alt, className = "" }) {
     );
   }
 
-  return <img src={src} alt={alt} className={className} onError={() => setFailed(true)} />;
+  return <img src={src} alt={alt} loading={loading} decoding="async" className={className} onError={() => setFailed(true)} />;
 }

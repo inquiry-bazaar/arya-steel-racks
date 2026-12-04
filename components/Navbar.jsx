@@ -187,9 +187,7 @@ export default function Navbar() {
 
   return (
     <motion.header
-      initial={{ y: -60, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.7 }}
+      initial={false}
       onMouseLeave={() => setMega(false)}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled || mega || menuOpen
@@ -331,7 +329,7 @@ export default function Navbar() {
                         }`}
                       >
                         <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-white">
-                          <MediaSlot
+                          <MediaSlot loading="lazy"
                             src={category.image}
                             alt={category.name}
                             className="absolute inset-0 h-full w-full object-cover"
@@ -397,7 +395,7 @@ export default function Navbar() {
                       className="group flex h-full items-center gap-3 rounded-2xl border border-[#e6ecf7] bg-white p-3 transition hover:border-brand hover:shadow-md"
                     >
                       <span className="relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-xl border border-[#eef2fa] bg-white">
-                        <MediaSlot
+                        <MediaSlot loading="lazy"
                           src={product.image}
                           alt={product.title}
                           className="absolute inset-0 h-full w-full object-contain p-1"

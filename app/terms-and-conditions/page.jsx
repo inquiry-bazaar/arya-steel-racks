@@ -60,7 +60,7 @@ export default function TermsPage() {
     eyebrow="These terms govern your access to and use of Arya Insulation services."
     accent="#f97316"
     text="While using the website, you agree to be bound by these terms."
-    backgroundImage="/products_banner.png"
+    backgroundImage="/products_banner_.webp"
     breadcrumbs={[
       { label: "Home", href: "/" },
       { label: "Terms & Condition" },     

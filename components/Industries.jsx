@@ -242,6 +242,8 @@ function Picture({ item, className = "" }) {
 
   return (
     <img
+      loading="lazy"
+      decoding="async"
       src={src}
       alt={item.name}
       draggable={false}

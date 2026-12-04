@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   ChevronLeft,
@@ -204,13 +204,15 @@ function Thumb({ video, index, onSelect }) {
       className="group relative aspect-[4/3] w-[44%] shrink-0 snap-start overflow-hidden rounded-[1.1rem] border-[4px] border-white bg-[#0f1f4b] shadow-[0_16px_28px_-10px_rgba(10,30,100,0.6)] lg:w-auto lg:rounded-[1.4cqw] lg:border-[length:0.32cqw]"
       style={{ "--r": `${THUMB_TILT[index % THUMB_TILT.length]}deg` }}
     >
-      <iframe
-        className="absolute inset-0 h-full w-full"
-        src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&mute=1&loop=1&playlist=${video.id}&controls=0&rel=0&playsinline=1`}
-        title={video.title}
-        allow="autoplay; encrypted-media; picture-in-picture"
-        allowFullScreen
-      />
+      <Media video={video} />
+      <button
+        type="button"
+        onClick={onSelect}
+        aria-label={`Play ${video.title}`}
+        className="absolute inset-0 z-10 flex items-center justify-center focus-visible:outline focus-visible:outline-4 focus-visible:outline-white"
+      >
+        <YtMark className="w-10 drop-shadow transition-transform group-hover:scale-110 lg:w-[3cqw]" />
+      </button>
 
       {short && (
         <span className="pointer-events-none absolute left-[6%] top-[6%] z-10 rounded-full bg-black/70 px-2 py-0.5 text-[10px] font-bold text-white">
@@ -225,6 +227,9 @@ function Thumb({ video, index, onSelect }) {
 
 export default function VideoVlogs() {
   const reduce = useReducedMotion();
+  // The YouTube player is heavy, so load it only when this section is near the screen
+  const sectionRef = useRef(null);
+  const nearView = useInView(sectionRef, { once: true, margin: "200px" });
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [page, setPage] = useState(0);
@@ -272,7 +277,7 @@ export default function VideoVlogs() {
     "flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#1f4fd8] shadow-[0_10px_22px_-6px_rgba(20,50,140,0.45)] transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1f4fd8] lg:h-[3cqw] lg:w-[3cqw]";
 
   return (
-    <section id="videos" className="relative w-full overflow-hidden bg-[#f5f8ff] py-10">
+    <section ref={sectionRef} id="videos" className="relative w-full overflow-hidden bg-[#f5f8ff] py-10">
       <div
         className="relative mx-auto w-full max-w-[1920px] pb-10 lg:aspect-[1672/790] lg:pb-0"
         style={{ containerType: "inline-size" }}
@@ -353,7 +358,7 @@ export default function VideoVlogs() {
               <MainCard
                 key={VIDEOS[active].id}
                 video={VIDEOS[active]}
-                playing={playing}
+                playing={playing && nearView}
                 onPlay={() => setPlaying(true)}
               />
             </motion.div>

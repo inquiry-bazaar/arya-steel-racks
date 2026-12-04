@@ -293,7 +293,7 @@ Contact: ${phone}`;
               <div className="pointer-events-none relative z-0 mt-6 h-[210px] w-full sm:mt-8 sm:h-[280px] lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:h-[320px]">
                 <div className="absolute bottom-0 left-[-12px] w-[48%] max-w-[240px] sm:left-[-24px] sm:max-w-[300px] lg:left-0 lg:max-w-[420px]">
                   <img
-                    src="/images/industries/supermarket_ind.png"
+                    src="/images/industries/supermarket_ind.webp"
                     alt="Retail supermarket display rack"
                     loading="lazy"
                     className="h-auto w-full object-contain drop-shadow-2xl"

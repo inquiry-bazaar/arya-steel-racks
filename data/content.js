@@ -40,7 +40,7 @@ export const contact = {
 };
 
 export const media = {
-  heroImage: "/hero_banner.png",
+  heroImage: "/hero_banner_.webp",
   heroVideo: "/bg_main_enhanced_.mp4",
   whyPoster: "/bg_main_poster_.webp",
   whyVideo: "/bg_main_enhanced_.mp4",
@@ -94,11 +94,11 @@ const count = (cat) => catalogue.filter((p) => p.category === cat).length;
 
 export const industries = [
   { name: "Supermarkets & Grocery", image: "/images/industries/store_display_racks.webp", desc: "Gondola, wall and centre racks for every aisle.", cat: "Supermarket & Grocery" },
-  { name: "Garment & Apparel", image: "/images/industries/garments_o.png", desc: "Hanging stands, saree racks and nesting tables.", cat: "Garment & Apparel" },
-  { name: "Footwear, Beauty & Pharmacy", image: "/images/industries/multi.png", desc: "Shoe, cosmetic and medicine racks.", cat: "Footwear, Beauty & Pharmacy" },
-  { name: "Electronics, Books & Gifts", image: "/images/industries/elec.png", desc: "Display racks for electronics, books and gifts.", cat: "Electronics, Books & Gifts" },
-  { name: "Fixtures & Accessories", image: "/images/industries/peg.png", desc: "Slatwall, pegboards and custom branded stands.", cat: "Fixtures & Accessories" },
-  { name: "Counters, Trolleys & Baskets", image: "/images/industries/cash-checkout-counter.png", desc: "Checkout counters, trolleys and baskets.", cat: "Counters, Trolleys & Baskets" },
+  { name: "Garment & Apparel", image: "/images/industries/garments_o.webp", desc: "Hanging stands, saree racks and nesting tables.", cat: "Garment & Apparel" },
+  { name: "Footwear, Beauty & Pharmacy", image: "/images/industries/multi.webp", desc: "Shoe, cosmetic and medicine racks.", cat: "Footwear, Beauty & Pharmacy" },
+  { name: "Electronics, Books & Gifts", image: "/images/industries/elec.webp", desc: "Display racks for electronics, books and gifts.", cat: "Electronics, Books & Gifts" },
+  { name: "Fixtures & Accessories", image: "/images/industries/peg.webp", desc: "Slatwall, pegboards and custom branded stands.", cat: "Fixtures & Accessories" },
+  { name: "Counters, Trolleys & Baskets", image: "/images/industries/cash-checkout-counter.webp", desc: "Checkout counters, trolleys and baskets.", cat: "Counters, Trolleys & Baskets" },
 ].map(({ cat, ...i }) => ({
   ...i,
   stats: [

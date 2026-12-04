@@ -135,7 +135,7 @@ export default function Products() {
                       >
                         {/* product image, flush to card edges */}
                         <div className="absolute inset-x-0 top-0 bottom-[28%] overflow-hidden rounded-t-[24px]">
-                          <MediaSlot
+                          <MediaSlot loading="lazy"
                             src={item.image}
                             alt={item.title}
                             className="absolute inset-0 h-full w-full object-cover"

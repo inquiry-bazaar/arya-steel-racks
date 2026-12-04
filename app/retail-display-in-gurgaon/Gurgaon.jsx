@@ -22,7 +22,7 @@ export default function Gurgaon() {
        eyebrow=""
        accent="#f97316"
        text="Know the process of our racks in Gurgaon."
-       backgroundImage="/products_banner.png"
+       backgroundImage="/products_banner_.webp"
        breadcrumbs={[
          { label: "Home", href: "/" },
          { label: "Retail Display In Gurgaon",  href: "/retail-display-in-gurgaon"},     

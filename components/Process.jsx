@@ -188,6 +188,8 @@ function CardImage({ src, alt, number }) {
   }
   return (
     <img
+      loading="lazy"
+      decoding="async"
       src={src}
       alt={alt}
       onError={() => setFailed(true)}

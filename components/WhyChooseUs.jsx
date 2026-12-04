@@ -322,7 +322,7 @@ export default function WhyChooseUs() {
               style={{ borderRadius: SHAPE }}
             >
               <motion.div className="h-full w-full" variants={imageSettle}>
-                <MediaSlot src={media.whyPoster} alt="Why-us video poster" className="h-full w-full object-cover" />
+                <MediaSlot loading="lazy" src={media.whyPoster} alt="Why-us video poster" className="h-full w-full object-cover" />
               </motion.div>
               <div className="absolute inset-0 bg-gradient-to-t from-navy/30 via-transparent to-transparent" />
               <motion.div variants={wipeCover} style={{ originX: 1 }} className="absolute inset-0 bg-white" aria-hidden="true" />
@@ -349,7 +349,7 @@ export default function WhyChooseUs() {
                 variants={pop}
                 className="h-36 w-36 overflow-hidden rounded-full border-[6px] border-white bg-white shadow-glass sm:h-44 sm:w-44"
               >
-                <MediaSlot
+                <MediaSlot loading="lazy"
                   src={media.whyCorner}
                   alt="Display rack detail"
                   className="h-full w-full scale-[1.8] object-cover object-[78%_60%]"
